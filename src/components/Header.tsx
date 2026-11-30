@@ -290,10 +290,10 @@ function Hero() {
           </span>
         </div>
 
-        <div className="mt-12 grid max-w-2xl grid-cols-3 gap-4 border-t border-white/10 pt-8">
+        <div className="mt-12 grid max-w-2xl grid-cols-[1fr_0.8fr_1.2fr] gap-3 border-t sm:grid-cols-3 sm:gap-4 border-white/10 pt-8">
           {metrics.map((m) => (
             <div key={m.label}>
-              <div className="font-display break-words text-lg font-extrabold text-bronze-300 sm:text-3xl">{m.value}</div>
+              <div className="font-display break-words text-[clamp(0.82rem,3.6vw,1rem)] font-extrabold text-bronze-300 sm:text-3xl">{m.value}</div>
               <div className="mt-1 text-[11px] font-medium uppercase tracking-wider text-white/50 sm:text-xs">
                 {m.label}
               </div>
