@@ -9,7 +9,7 @@ omit=re.compile(r"^(?:@|[a-z]+:|#[0-9a-f]+$|mailto:|tel:|(?:ease.*|popLayout|Rea
 lang=sys.argv[1]
 root=Path("work/kosivira-local-models")
 packages=sorted((p for p in root.glob("translate-en_"+lang+"*") if p.is_dir()),key=lambda p:p.name)
-p=packages[-1]
+p=packages[-1] if packages else next(root.rglob("sentencepiece.model")).parent
 sp=sentencepiece.SentencePieceProcessor(model_file=str(next(p.glob("*.model"))))
 translator=ctranslate2.Translator(str(p/"model"),device="cpu",compute_type="int8",intra_threads=2)
 def pass_batch(entries):
@@ -43,4 +43,5 @@ for kind in ["corporate","demos"]:
             results[k]=localized.strip() or k
     Path(f"work/kosivira-{kind}-{lang}.json").write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding="utf-8")
     print(lang,kind,len(results),flush=True)
+
 

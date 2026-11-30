@@ -8,6 +8,7 @@ jobs:
   draft:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { locale: fr, version: "1_9" }
@@ -31,4 +32,5 @@ jobs:
           name: offline-kosivira-${{ matrix.locale }}
           path: work/kosivira-*-${{ matrix.locale }}.json
           if-no-files-found: error
+
 
