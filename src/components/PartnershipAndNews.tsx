@@ -78,7 +78,7 @@ function PartnershipForm({ prefill }: { prefill: string }) {
   const { t } = useT();
   const [data, setData] = useState<InquiryFormData>(EMPTY);
   const sending = useRef(false);
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error" | "unconfirmed">("idle");
 
   useEffect(() => {
     if (prefill) setData((d) => ({ ...d, sector: prefill }));
@@ -104,7 +104,7 @@ function PartnershipForm({ prefill }: { prefill: string }) {
       setData(EMPTY);
       setStatus("sent");
     } catch {
-      setStatus("error");
+      setStatus("unconfirmed");
     } finally {
       sending.current = false;
     }
@@ -187,6 +187,7 @@ function PartnershipForm({ prefill }: { prefill: string }) {
             </button>
             <div role="status" className="mt-3 text-sm" aria-live="polite">
               {status === "sent" && <p className="text-emerald-300" role="status">{t("Your enquiry was submitted.")}</p>}
+              {status === "unconfirmed" && <p role="alert" className="mt-3 text-amber-200">{t("Delivery could not be confirmed. Email us before submitting again.")} <a href={"mailto:" + CONTACT_EMAIL} className="underline">{CONTACT_EMAIL}</a></p>}
               {status === "error" && (
                 <p className="text-rose-300">
                   We couldn’t confirm your submission. Please try again or email{" "}

@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Browser, Wrench, Code, Cloud, Sparkle } from "@phosphor-icons/react";
+import ServicesPortfolio from "@/components/ServicesPortfolio";
 import { useT } from "@/data/kosiviraContent";
 import { CONTACT_EMAIL, CONTACT_PHONES } from "@/data/kosiviraData";
 import { sendEnquiry } from "@/lib/enquiry";
@@ -18,7 +19,7 @@ export default function DigitalServices() {
   const { t } = useT();
   const sending = useRef(false);
   const [type, setType] = useState(requests[0]);
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error" | "unconfirmed">("idle");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,7 +37,7 @@ export default function DigitalServices() {
       setType(requests[0]);
       setStatus("sent");
     } catch {
-      setStatus("error");
+      setStatus("unconfirmed");
     } finally {
       sending.current = false;
     }
@@ -61,14 +62,7 @@ export default function DigitalServices() {
           </article>
         ))}
       </div>
-      <section className="mt-10 rounded-2xl border border-white/10 bg-forest-900/50 p-6">
-        <h2 className="font-display text-2xl font-bold">{t("Project portfolio")}</h2>
-        <p className="mt-2 text-white/70">Explore KOSIVIRA's corporate website and its public innovation demonstrations.</p>
-        <div className="mt-4 flex flex-wrap gap-4 text-bronze-300">
-          <a href={import.meta.env.BASE_URL} className="underline">KOSIVIRA corporate website</a>
-          <a href={import.meta.env.BASE_URL + "#innovation"} className="underline">Innovation demonstrations</a>
-        </div>
-      </section>
+      <ServicesPortfolio />
       <section className="mt-10 rounded-2xl border border-white/10 bg-forest-900/50 p-6">
         <h2 className="font-display text-2xl font-bold">{t("Why Choose Kosivira Digital Services?")}</h2>
         <p className="mt-3 max-w-3xl leading-relaxed text-white/70">Choose a focused scope for a new website, an improvement to an existing site, or ongoing technical support. We discuss priorities, ownership of project assets and post-launch support during scoping.</p>
@@ -105,7 +99,8 @@ export default function DigitalServices() {
             <p className="mb-3 text-sm text-white/65">Your enquiry is sent to KOSIVIRA by email through FormSubmit.</p>
             <button type="submit" disabled={status === "sending"} className="rounded-full bg-bronze-400 px-5 py-2.5 font-bold text-forest-950 disabled:opacity-60">{t(status === "sending" ? "Sending…" : "Send enquiry")}</button>
             {status === "sent" && <p role="status" className="mt-3 text-emerald-300">{t("Your enquiry was submitted.")}</p>}
-            {status === "error" && <p role="alert" className="mt-3 text-red-300">{t("Your enquiry could not be sent. Try again or email")} <a href={"mailto:" + CONTACT_EMAIL} className="underline">{CONTACT_EMAIL}</a>.</p>}
+            {status === "unconfirmed" && <p role="alert" className="mt-3 text-amber-200">{t("Delivery could not be confirmed. Email us before submitting again.")} <a href={"mailto:" + CONTACT_EMAIL} className="underline">{CONTACT_EMAIL}</a></p>}
+              {status === "error" && <p role="alert" className="mt-3 text-red-300">{t("Your enquiry could not be sent. Try again or email")} <a href={"mailto:" + CONTACT_EMAIL} className="underline">{CONTACT_EMAIL}</a>.</p>}
           </div>
         </form>
       </section>
