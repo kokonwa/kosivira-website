@@ -46,7 +46,7 @@ function LanguageSwitcher() {
       >
         <Globe className="h-4 w-4" weight="bold" />
         <span className="uppercase">{lang}</span>
-        <CaretDown className={`h-3.5 w-3.5 transition ${open ? "rotate-180" : ""}`} />
+        <CaretDown className={`hidden h-3.5 w-3.5 transition min-[360px]:block ${open ? "rotate-180" : ""}`} />
       </button>
       <AnimatePresence>
         {open && (
@@ -103,7 +103,7 @@ function Navbar({ isServicesPage }: { isServicesPage: boolean }) {
           <span className="kosivira-brand-wordmark">
             <span className="kosivira-brand-name" lang="en">KOSIVIRA</span>
             <span className="kosivira-brand-company" lang="en">GOLDEN HORIZON LIMITED</span>
-            <span className="kosivira-brand-tagline">{t("brandSubtitle")}</span>
+            <span className="kosivira-brand-tagline">{t("brandSubtitle").replaceAll(" ·", " ·")}</span>
           </span>
         </a>
 

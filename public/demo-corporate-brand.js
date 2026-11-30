@@ -16,7 +16,7 @@
 
   const tagline = header.querySelector(".kosivira-brand-tagline");
   function updateTagline() {
-    tagline.textContent = taglines[document.documentElement.lang] ?? taglines.en;
+    tagline.textContent = (taglines[document.documentElement.lang] ?? taglines.en).replaceAll(" ·", " ·");
   }
   updateTagline();
   new MutationObserver(updateTagline).observe(document.documentElement, {
