@@ -260,8 +260,8 @@ function ArticleModal({ article, onClose }: { article: NewsArticle; onClose: () 
         className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-t-3xl border border-bronze-600/25 bg-forest-900 shadow-2xl sm:rounded-3xl"
       >
         <div className={article.image ? "relative h-48 overflow-hidden" : "relative h-14"}>
-          {article.image && <img src={article.image} alt="" className="h-full w-full object-cover" />}
-          <div className="absolute inset-0 bg-gradient-to-t from-forest-900 to-transparent" />
+          {article.image && <img src={article.image} alt={article.illustrationAlt ?? ""} className={article.illustrationAlt ? "h-full w-full bg-forest-950 object-contain pt-9" : "h-full w-full object-cover"} />}
+          {!article.illustrationAlt && <div className="absolute inset-0 bg-gradient-to-t from-forest-900 to-transparent" />}
           <button onClick={onClose} className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-forest-950/70 text-white" aria-label="Close">
             <X className="h-5 w-5" />
           </button>
