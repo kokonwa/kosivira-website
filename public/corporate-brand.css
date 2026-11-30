@@ -30,7 +30,8 @@
 
 .kosivira-brand-company {
   color: #e4bb6a;
-  font-size: clamp(.56rem, 2.45vw, .76rem);
+  font-size: clamp(.55rem, 2.39vw, .76rem);
+  white-space: nowrap;
   font-weight: 800;
   letter-spacing: .04em;
 }
