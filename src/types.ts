@@ -61,6 +61,7 @@ export interface NewsArticle {
   excerpt: string;
   body: string;
   image: string;
+  illustrationAlt?: string;
 }
 
 export interface InquiryFormData {

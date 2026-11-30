@@ -269,6 +269,7 @@ function ArticleModal({ article, onClose }: { article: NewsArticle; onClose: () 
         <div className="p-6">
           <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-wider text-bronze-400">
             <span>{article.category}</span>
+            {article.illustrationAlt && <span className="normal-case tracking-normal text-white/70">Illustrative artwork</span>}
           </div>
           <h3 id="news-dialog-title" className="mt-2 font-display text-2xl font-bold text-white">{article.title}</h3>
           <p className="mt-4 text-sm leading-relaxed text-white/75">{article.body}</p>
@@ -315,10 +316,11 @@ function NewsHub() {
             <Reveal key={n.id} delay={i * 0.04}>
               <article className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/10 bg-forest-900/50 transition hover:border-bronze-600/50 hover:shadow-xl hover:shadow-black/40">
                 <div className="relative h-44 overflow-hidden">
-                  {n.image ? <img src={n.image} alt="" loading="lazy" className="h-full w-full object-cover" /> : <span aria-hidden="true" className="grid h-full place-items-center font-display text-3xl font-bold text-bronze-400/30">KOSIVIRA</span>}
-                  <span className="absolute left-3 top-3 rounded-full bg-forest-950/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-bronze-300 backdrop-blur">{n.category}</span>
+                  {n.image ? <img src={n.image} alt={n.illustrationAlt ?? ""} loading="lazy" className={n.illustrationAlt ? "h-full w-full bg-forest-950 object-contain" : "h-full w-full object-cover"} /> : <span aria-hidden="true" className="grid h-full place-items-center font-display text-3xl font-bold text-bronze-400/30">KOSIVIRA</span>}
+                  {!n.illustrationAlt && <span className="absolute left-3 top-3 rounded-full bg-forest-950/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-bronze-300 backdrop-blur">{n.category}</span>}
                 </div>
                 <div className="flex flex-1 flex-col p-5">
+                  {n.illustrationAlt && <p className="text-xs text-white/70"><span className="font-semibold text-bronze-300">{n.category}</span> · Illustrative artwork</p>}
                   <h3 className="mt-2 font-display text-[15px] font-bold leading-snug text-white group-hover:text-bronze-300">{n.title}</h3>
                   <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-white/55">{n.excerpt}</p>
                   <button type="button" onClick={() => setOpen(n)} aria-label={"Read article · " + n.title} className="mt-auto inline-flex items-center gap-1 pt-3 text-xs font-semibold text-bronze-400 after:absolute after:inset-0 transition group-hover:gap-2">
