@@ -26,15 +26,19 @@ const labels = { en: ["English", "About our company"], fr: ["Français", "À pro
           if (lang !== "en") assert(!(await brand.locator(".kosivira-brand-tagline").textContent()).startsWith("Engineering"));
           assert((await brand.locator("img").getAttribute("src")).endsWith("kosivira-silver-emblem.webp"));
           await brand.locator("img").evaluate((image) => image.decode());
+          await page.evaluate(() => document.fonts.ready);
           const fits = await brand.evaluate((el) => {
             const name = el.querySelector(".kosivira-brand-company");
             const range = document.createRange();
             range.selectNodeContents(name);
             const text = range.getBoundingClientRect();
             const box = el.getBoundingClientRect();
-            return text.right <= box.right + 1 && text.right <= innerWidth && range.getClientRects().length === 1;
+            return { right: text.right, box: box.right, rects: range.getClientRects().length, whiteSpace: getComputedStyle(name).whiteSpace, font: getComputedStyle(name).fontSize };
           });
-          assert(fits, "company line wraps or overflows");
+          if (!(fits.right <= fits.box + 1 && fits.right <= width && fits.rects === 1)) {
+            await page.screenshot({ path: "brand-review/diagnostic-" + width + "-" + lang + ".png" });
+            assert.fail(page.url() + " " + width + "px " + lang + " " + JSON.stringify(fits));
+          }
           assert.equal(await page.locator(".kosivira-whatsapp-chat").count(), 1);
         };
         const verifyHeader = async () => {

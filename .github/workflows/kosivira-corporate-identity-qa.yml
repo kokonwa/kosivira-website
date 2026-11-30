@@ -29,3 +29,8 @@ jobs:
         with:
           name: corporate-identity-screenshots
           path: brand-review
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: corporate-identity-build
+          path: dist
