@@ -38,18 +38,15 @@ export default function FutureProductsAndLeadership() {
             </p>
             <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold text-white">
-                  Future <span className="text-gradient-gold">Product Concepts</span>
+                <h2 className="font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold text-white"><span className="text-gradient-gold">{t("Future Product Concepts")}</span>
                 </h2>
-                <p className="mt-3 max-w-2xl text-sm text-white/60">
-                  Explore our portfolio of proposed products. Specifications shown are design targets. Availability, readiness and certification remain subject to validation.
-                </p>
+                <p className="mt-3 max-w-2xl text-sm text-white/60">{t("Explore our portfolio of proposed products. Specifications shown are design targets. Availability, readiness and certification remain subject to validation.")}</p>
               </div>
               <div className="flex w-fit items-center gap-3 rounded-2xl border border-white/10 bg-forest-950/50 px-4 py-3">
-                <img src={`${import.meta.env.BASE_URL}kosivira-tech-mark.png`} alt="Kosivira Tech smart devices mark" className="h-11 w-11 object-contain" />
+                <img src={`${import.meta.env.BASE_URL}kosivira-tech-mark.png`} alt={t("Kosivira Tech smart devices mark")} className="h-11 w-11 object-contain" />
                 <div>
-                  <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-bronze-300">Kosivira Tech</div>
-                  <div className="mt-0.5 text-xs text-white/60">Smart Devices</div>
+                  <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-bronze-300">{t("Kosivira Tech")}</div>
+                  <div className="mt-0.5 text-xs text-white/60">{t("Smart Devices")}</div>
                 </div>
               </div>
             </div>
@@ -63,18 +60,18 @@ export default function FutureProductsAndLeadership() {
                     <img src={p.image} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-transparent" />
                     <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full border border-bronze-500/40 bg-forest-950/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-bronze-300 backdrop-blur">
-                      <Sparkle className="h-3 w-3" weight="fill" /> {p.label}
+                      <Sparkle className="h-3 w-3" weight="fill" /> {t(p.label)}
                     </span>
                   </div>
                   <div className="p-5">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-bronze-400/80">{p.sector}</div>
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-bronze-400/80">{t(p.sector)}</div>
                     <h3 className="mt-1 font-display text-lg font-bold text-white">{p.title}</h3>
-                    <p className="mt-2 text-xs text-white/65">Concept illustration and proposed design targets.</p>
-                    <p className="mt-4 text-xs text-white/60">Proposed specifications</p>
+                    <p className="mt-2 text-xs text-white/65">{t("Concept illustration and proposed design targets.")}</p>
+                    <p className="mt-4 text-xs text-white/60">{t("Proposed specifications")}</p>
                     <ul className="mt-3 space-y-1.5">
                       {p.specs.map((s) => (
                         <li key={s} className="flex items-center gap-2 text-[13px] text-white/65">
-                          <span className="h-1 w-1 rounded-full bg-bronze-400" /> {s}
+                          <span className="h-1 w-1 rounded-full bg-bronze-400" /> {t(s)}
                         </li>
                       ))}
                     </ul>
@@ -113,17 +110,12 @@ export default function FutureProductsAndLeadership() {
                   <Star className="h-3.5 w-3.5" weight="fill" /> {t("founderTitle")}
                 </span>
                 <h3 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl">{FOUNDER.name}</h3>
-                <h4 className="mt-5 text-sm font-bold text-bronze-300">Background</h4>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75">{FOUNDER.bio}</p>
-                <h4 className="mt-5 text-sm font-bold text-bronze-300">Strategic Vision</h4>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75">
-                  She aims to grow Kosivira from Nigeria into a group that brings accessible technology,
-                  responsible industry and community opportunity together.
-                </p>
+                <h4 className="mt-5 text-sm font-bold text-bronze-300">{t("Background")}</h4>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75">{t(FOUNDER.bio)}</p>
+                <h4 className="mt-5 text-sm font-bold text-bronze-300">{t("Strategic Vision")}</h4>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75">{t("She aims to grow Kosivira from Nigeria into a group that brings accessible technology, responsible industry and community opportunity together.")}</p>
                 <figure className="mt-5 border-l-2 border-bronze-500/60 pl-4">
-                  <blockquote className="text-sm italic leading-relaxed text-bronze-200">
-                    “The future should not only be more intelligent. It should be more inclusive, more useful and more human.”
-                  </blockquote>
+                  <blockquote className="text-sm italic leading-relaxed text-bronze-200">{t("“The future should not only be more intelligent. It should be more inclusive, more useful and more human.”")}</blockquote>
                   <figcaption className="mt-2 text-xs text-white/60">{FOUNDER.name}</figcaption>
                 </figure>
                 <div className="mt-6">
@@ -139,10 +131,8 @@ export default function FutureProductsAndLeadership() {
           </Reveal>
 
           <figure className="mt-10 rounded-2xl border border-white/10 bg-forest-900/50 p-5 sm:p-6">
-            <blockquote className="max-w-3xl text-base italic leading-relaxed text-white/80">
-              “The measure of a society is how it treats its most vulnerable. At Kosivira, we are engineering technology that empowers, not excludes.”
-            </blockquote>
-            <figcaption className="mt-3 text-sm text-bronze-300">The Kosivira Team</figcaption>
+            <blockquote className="max-w-3xl text-base italic leading-relaxed text-white/80">{t("“The measure of a society is how it treats its most vulnerable. At Kosivira, we are engineering technology that empowers, not excludes.”")}</blockquote>
+            <figcaption className="mt-3 text-sm text-bronze-300">{t("The Kosivira Team")}</figcaption>
           </figure>
 
         </div>
@@ -152,12 +142,8 @@ export default function FutureProductsAndLeadership() {
       <section id="journey" className="relative border-t border-white/5 bg-forest-900/40 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5">
           <Reveal>
-            <h2 className="font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold text-white">
-              The <span className="text-gradient-gold">Golden Horizon</span> Journey
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm text-white/60">
-              Milestones and future priorities for the enterprise.
-            </p>
+            <h2 className="font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold text-white"><span className="text-gradient-gold">{t("The Golden Horizon Journey")}</span></h2>
+            <p className="mt-3 max-w-2xl text-sm text-white/60">{t("Milestones and future priorities for the enterprise.")}</p>
           </Reveal>
 
           <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-2">
@@ -170,9 +156,9 @@ export default function FutureProductsAndLeadership() {
                   <Reveal key={e.id}>
                     <div className="relative">
                       <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-emerald-400 ring-4 ring-forest-900" />
-                      <div className="font-display text-sm font-bold text-emerald-300">{e.year}</div>
-                      <div className="mt-0.5 font-display text-base font-bold text-white">{e.title}</div>
-                      <p className="mt-1 text-[13px] leading-relaxed text-white/60">{e.description}</p>
+                      <div className="font-display text-sm font-bold text-emerald-300">{t(e.year)}</div>
+                      <div className="mt-0.5 font-display text-base font-bold text-white">{t(e.title)}</div>
+                      <p className="mt-1 text-[13px] leading-relaxed text-white/60">{t(e.description)}</p>
                     </div>
                   </Reveal>
                 ))}
@@ -187,9 +173,9 @@ export default function FutureProductsAndLeadership() {
                   <Reveal key={e.id}>
                     <div className="relative">
                       <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-bronze-400 ring-4 ring-forest-900" />
-                      <div className="font-display text-sm font-bold text-bronze-300">{e.year}</div>
-                      <div className="mt-0.5 font-display text-base font-bold text-white">{e.title}</div>
-                      <p className="mt-1 text-[13px] leading-relaxed text-white/60">{e.description}</p>
+                      <div className="font-display text-sm font-bold text-bronze-300">{t(e.year)}</div>
+                      <div className="mt-0.5 font-display text-base font-bold text-white">{t(e.title)}</div>
+                      <p className="mt-1 text-[13px] leading-relaxed text-white/60">{t(e.description)}</p>
                     </div>
                   </Reveal>
                 ))}

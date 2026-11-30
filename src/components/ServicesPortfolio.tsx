@@ -43,11 +43,11 @@ export default function ServicesPortfolio() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {group.projects.map((project) => (
               <article key={project.id} className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-forest-900/60">
-                {project.href && <img src={base + "portfolio/" + project.id + ".webp"} alt={project.name + " website screenshot"} loading="lazy" decoding="async" width={900} height={638} className="aspect-[900/638] w-full bg-forest-950 object-contain" />}
+                {project.href && <img src={base + "portfolio/" + project.id + ".webp"} alt={project.name + " · " + t("Website screenshot")} loading="lazy" decoding="async" width={900} height={638} className="aspect-[900/638] w-full bg-forest-950 object-contain" />}
                 <div className="flex flex-1 flex-col p-5">
                   <p className="text-xs font-semibold text-bronze-300">{t(project.category)}</p>
                   <h4 className="mt-2 font-display text-lg font-bold">{project.name}</h4>
-                  <p className="mt-2 pb-4 text-sm leading-relaxed text-white/70">{project.description}</p>
+                  <p className="mt-2 pb-4 text-sm leading-relaxed text-white/70">{t(project.description)}</p>
                   {project.href && <a href={project.href} aria-label={t(project.action ?? "View Project") + " · " + project.name} className="mt-auto inline-flex self-start items-center gap-2 rounded-full border border-bronze-500/50 px-4 py-2 text-sm font-bold text-bronze-300 hover:bg-bronze-500/15">
                     {t("View Project")} <ArrowUpRight size={15} aria-hidden="true" />
                   </a>}

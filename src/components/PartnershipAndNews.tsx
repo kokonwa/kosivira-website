@@ -1,5 +1,6 @@
 import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { sendEnquiry } from "@/lib/enquiry";
+import { clearEnquiryValidation, localizeEnquiryValidation } from "@/lib/enquiry-validation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -118,26 +119,21 @@ function PartnershipForm({ prefill }: { prefill: string }) {
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-bronze-400">
               <Handshake className="h-4 w-4" weight="fill" /> {t("partner")}
             </p>
-            <h2 className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold leading-tight text-white">
-              Build the Horizon <span className="text-gradient-gold">With Us</span>
+            <h2 className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold leading-tight text-white"><span className="text-gradient-gold">{t("Build the Horizon With Us")}</span>
             </h2>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/65">
-              We welcome equity partners, joint ventures, suppliers, distributors and philanthropic sponsors
-              across all twenty sectors. Tell us where you want to contribute and our group leadership will
-              be in touch.
-            </p>
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/65">{t("We welcome equity partners, joint ventures, suppliers, distributors and philanthropic sponsors across all twenty sectors. Tell us where you want to contribute and our group leadership will be in touch.")}</p>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="mt-8 space-y-3">
               {CONTACT_PHONES.map((phone) => (
-                <ContactCard key={phone.href} label="Phone" value={phone.label} href={phone.href} icon={<Phone weight="fill" />} />
+                <ContactCard key={phone.href} label={t("Phone")} value={phone.label} href={phone.href} icon={<Phone weight="fill" />} />
               ))}
               <ContactCard label={t("Email")} value={CONTACT_EMAIL} href={`mailto:${CONTACT_EMAIL}`} icon={<EnvelopeSimple weight="fill" />} />
               {WHATSAPP_LINK && (
-                <ContactCard label="WhatsApp" value="Chat on WhatsApp" href={WHATSAPP_LINK} icon={<WhatsappLogo weight="fill" />} external />
+                <ContactCard label={t("WhatsApp")} value={t("Chat on WhatsApp")} href={WHATSAPP_LINK} icon={<WhatsappLogo weight="fill" />} external />
               )}
-              <ContactCard label="Founded in" value={HEADQUARTERS} icon={<MapPin weight="fill" />} />
-              <div className="flex flex-wrap gap-2 pt-2" aria-label="Social media">
+              <ContactCard label={t("Founded in")} value={t(HEADQUARTERS)} icon={<MapPin weight="fill" />} />
+              <div className="flex flex-wrap gap-2 pt-2" aria-label={t("Social media")}>
                 {SOCIALS.map((social) => (
                   <a key={social.name} href={social.url} target="_blank" rel="noreferrer"
                     className="rounded-full border border-white/10 px-3 py-1.5 text-sm text-white/75 transition hover:text-bronze-300">
@@ -150,32 +146,32 @@ function PartnershipForm({ prefill }: { prefill: string }) {
         </div>
 
         <Reveal delay={0.05}>
-          <form onSubmit={submit} className="rounded-3xl border border-bronze-600/25 bg-gradient-to-br from-forest-900 to-forest-800 p-6 shadow-2xl shadow-black/40 sm:p-8">
+          <form onSubmit={submit} onInvalidCapture={(event) => localizeEnquiryValidation(event, t)} onInput={clearEnquiryValidation} className="rounded-3xl border border-bronze-600/25 bg-gradient-to-br from-forest-900 to-forest-800 p-6 shadow-2xl shadow-black/40 sm:p-8">
             <input type="hidden" name="_subject" value="New Kosivira partnership inquiry" />
             <input type="hidden" name="_template" value="table" />
             <input type="hidden" name="_captcha" value="false" />
             <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field label={t("Full name") + " *"}><input className={inputCls} name="name" autoComplete="name" required value={data.name} onChange={set("name")} placeholder="Jane Doe" /></Field>
-              <Field label={t("Email") + " *"}><input className={inputCls} name="email" type="email" autoComplete="email" required value={data.email} onChange={set("email")} placeholder="jane@company.com" /></Field>
-              <Field label={t("Company")}><input className={inputCls} name="company" autoComplete="organization" value={data.company} onChange={set("company")} placeholder="Company / Fund" /></Field>
-              <Field label={t("Country")}><input className={inputCls} name="country" autoComplete="country-name" value={data.country} onChange={set("country")} placeholder="Nigeria" /></Field>
+              <Field label={t("Full name") + " *"}><input className={inputCls} name="name" autoComplete="name" required value={data.name} onChange={set("name")} placeholder={t("Jane Doe")} /></Field>
+              <Field label={t("Email") + " *"}><input className={inputCls} name="email" type="email" autoComplete="email" required value={data.email} onChange={set("email")} placeholder={t("jane@company.com")} /></Field>
+              <Field label={t("Company")}><input className={inputCls} name="company" autoComplete="organization" value={data.company} onChange={set("company")} placeholder={t("Company / Fund")} /></Field>
+              <Field label={t("Country")}><input className={inputCls} name="country" autoComplete="country-name" value={data.country} onChange={set("country")} placeholder={t("Nigeria")} /></Field>
               <Field label={t("Sector")}>
                 <select className={inputCls} name="sector" value={data.sector} onChange={set("sector")}>
-                  <option value="">Select sector…</option>
-                  {BUSINESS_AREAS.map((b) => (<option key={b.id} value={b.title}>{b.title}</option>))}
+                  <option value="">{t("Select sector…")}</option>
+                  {BUSINESS_AREAS.map((b) => (<option key={b.id} value={b.title}>{t(b.title)}</option>))}
                 </select>
               </Field>
               <Field label={t("Partnership Type")}>
                 <select className={inputCls} name="partnership_type" value={data.type} onChange={set("type")}>
-                  <option value="">Select type…</option>
-                  {PARTNERSHIP_TYPES.map((p) => (<option key={p} value={p}>{p}</option>))}
+                  <option value="">{t("Select type…")}</option>
+                  {PARTNERSHIP_TYPES.map((p) => (<option key={p} value={p}>{t(p)}</option>))}
                 </select>
               </Field>
             </div>
             <div className="mt-4">
               <Field label={t("Message") + " *"}>
-                <textarea className={`${inputCls} min-h-28 resize-y`} name="message" required value={data.message} onChange={set("message")} placeholder="Describe your proposal or collaboration…" />
+                <textarea className={`${inputCls} min-h-28 resize-y`} name="message" required value={data.message} onChange={set("message")} placeholder={t("Describe your proposal or collaboration…")} />
               </Field>
             </div>
             <button
@@ -183,21 +179,18 @@ function PartnershipForm({ prefill }: { prefill: string }) {
               disabled={status === "sending"}
               className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-bronze-400 to-bronze-600 px-6 py-3.5 text-sm font-bold text-forest-950 transition hover:brightness-110 disabled:opacity-60"
             >
-              {status === "sending" ? "Sending…" : "Submit Partnership Inquiry"} <ArrowRight className="h-4 w-4" weight="bold" />
+              {t(status === "sending" ? "Sending…" : "Submit Partnership Inquiry")} <ArrowRight className="h-4 w-4" weight="bold" />
             </button>
             <div role="status" className="mt-3 text-sm" aria-live="polite">
               {status === "sent" && <p className="text-emerald-300" role="status">{t("Your enquiry was submitted.")}</p>}
               {status === "unconfirmed" && <p role="alert" className="mt-3 text-amber-200">{t("Delivery could not be confirmed. Email us before submitting again.")} <a href={"mailto:" + CONTACT_EMAIL} className="underline">{CONTACT_EMAIL}</a></p>}
               {status === "error" && (
-                <p className="text-rose-300">
-                  We couldn’t confirm your submission. Please try again or email{" "}
+                <p className="text-rose-300">{t("We couldn’t confirm your submission. Please try again or email")}{" "}
                   <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
                 </p>
               )}
             </div>
-            <p className="mt-3 text-center text-[11px] text-white/60">
-              Your inquiry is sent to Kosivira by email through FormSubmit.
-            </p>
+            <p className="mt-3 text-center text-[11px] text-white/60">{t("Your inquiry is sent to Kosivira by email through FormSubmit.")}</p>
           </form>
         </Reveal>
       </div>
@@ -216,26 +209,24 @@ function SocialImpact() {
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-bronze-400">
               <HandHeart className="h-4 w-4" weight="fill" /> {t("impact")}
             </p>
-            <h2 className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold leading-tight text-white">
-              The Kosivira <span className="text-gradient-gold">Children's Foundation</span>
+            <h2 className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold leading-tight text-white"><span className="text-gradient-gold">{t("The Kosivira Children’s Foundation")}</span>
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/65">{impact.detail}</p>
             <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
               {["Education and scholarships", "Healthcare support", "Child safeguarding", "Family welfare", "Community development", "Talent development"].map((objective) => (
-                <div key={objective} className="rounded-2xl border border-bronze-600/20 bg-forest-950/50 p-4 text-sm text-bronze-300">{objective}</div>
+                <div key={objective} className="rounded-2xl border border-bronze-600/20 bg-forest-950/50 p-4 text-sm text-bronze-300">{t(objective)}</div>
               ))}
             </div>
-            <button onClick={() => scrollTo("partner")} className="mt-6 inline-flex items-center gap-2 rounded-full border border-bronze-500/40 px-5 py-3 text-sm font-bold text-bronze-300 transition hover:bg-bronze-500/10">
-              Explore Future Social Impact Partnerships <ArrowRight className="h-4 w-4" weight="bold" />
+            <button onClick={() => scrollTo("partner")} className="mt-6 inline-flex items-center gap-2 rounded-full border border-bronze-500/40 px-5 py-3 text-sm font-bold text-bronze-300 transition hover:bg-bronze-500/10">{t("Explore Future Social Impact Partnerships")}{" "}<ArrowRight className="h-4 w-4" weight="bold" />
             </button>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="relative h-full min-h-64 overflow-hidden rounded-3xl border border-white/10">
-              <img src={impact.image} alt="Illustrative school supplies for child welfare" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              <img src={impact.image} alt={t("Illustrative school supplies for child welfare")} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 to-transparent" />
               <div className="absolute bottom-5 left-5 rounded-2xl bg-forest-950/70 p-4 backdrop-blur">
-                <div className="font-display text-lg font-bold text-white">Education · Health · Safeguarding</div>
-                <div className="text-[13px] text-white/70">Future objectives for children and families.</div>
+                <div className="font-display text-lg font-bold text-white">{t("Education · Health · Safeguarding")}</div>
+                <div className="text-[13px] text-white/70">{t("Future objectives for children and families.")}</div>
               </div>
             </div>
           </Reveal>
@@ -247,6 +238,7 @@ function SocialImpact() {
 
 function ArticleModal({ article, onClose }: { article: NewsArticle; onClose: () => void }) {
   const dialog = useDialogFocus(onClose);
+  const { t } = useT();
   return (
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
@@ -260,19 +252,19 @@ function ArticleModal({ article, onClose }: { article: NewsArticle; onClose: () 
         className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-t-3xl border border-bronze-600/25 bg-forest-900 shadow-2xl sm:rounded-3xl"
       >
         <div className={article.image ? "relative h-48 overflow-hidden" : "relative h-14"}>
-          {article.image && <img src={article.image} alt={article.illustrationAlt ?? ""} className={article.illustrationAlt ? "h-full w-full bg-forest-950 object-contain pt-9" : "h-full w-full object-cover"} />}
+          {article.image && <img src={article.image} alt={article.illustrationAlt ? t(article.illustrationAlt) : ""} className={article.illustrationAlt ? "h-full w-full bg-forest-950 object-contain pt-9" : "h-full w-full object-cover"} />}
           {!article.illustrationAlt && <div className="absolute inset-0 bg-gradient-to-t from-forest-900 to-transparent" />}
-          <button onClick={onClose} className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-forest-950/70 text-white" aria-label="Close">
+          <button onClick={onClose} className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-forest-950/70 text-white" aria-label={t("Close")}>
             <X className="h-5 w-5" />
           </button>
         </div>
         <div className="p-6">
           <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-wider text-bronze-400">
-            <span>{article.category}</span>
-            {article.illustrationAlt && <span className="normal-case tracking-normal text-white/70">Illustrative artwork</span>}
+            <span>{t(article.category)}</span>
+            {article.illustrationAlt && <span className="normal-case tracking-normal text-white/70">{t("Illustrative artwork")}</span>}
           </div>
-          <h3 id="news-dialog-title" className="mt-2 font-display text-2xl font-bold text-white">{article.title}</h3>
-          <p className="mt-4 text-sm leading-relaxed text-white/75">{article.body}</p>
+          <h3 id="news-dialog-title" className="mt-2 font-display text-2xl font-bold text-white">{t(article.title)}</h3>
+          <p className="mt-4 text-sm leading-relaxed text-white/75">{t(article.body)}</p>
         </div>
       </motion.div>
     </motion.div>
@@ -306,7 +298,7 @@ function NewsHub() {
               className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
                 filter === c ? "border-bronze-500 bg-bronze-500/15 text-bronze-300" : "border-white/10 bg-forest-900/60 text-white/55 hover:text-white"
               }`}>
-              {c === "All" ? t("all") : c}
+              {c === "All" ? t("all") : t(c)}
             </button>
           ))}
         </div>
@@ -316,15 +308,14 @@ function NewsHub() {
             <Reveal key={n.id} delay={i * 0.04}>
               <article className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/10 bg-forest-900/50 transition hover:border-bronze-600/50 hover:shadow-xl hover:shadow-black/40">
                 <div className="relative h-44 overflow-hidden">
-                  {n.image ? <img src={n.image} alt={n.illustrationAlt ?? ""} loading="lazy" className={n.illustrationAlt ? "h-full w-full bg-forest-950 object-contain" : "h-full w-full object-cover"} /> : <span aria-hidden="true" className="grid h-full place-items-center font-display text-3xl font-bold text-bronze-400/30">KOSIVIRA</span>}
-                  {!n.illustrationAlt && <span className="absolute left-3 top-3 rounded-full bg-forest-950/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-bronze-300 backdrop-blur">{n.category}</span>}
+                  {n.image ? <img src={n.image} alt={n.illustrationAlt ? t(n.illustrationAlt) : ""} loading="lazy" className={n.illustrationAlt ? "h-full w-full bg-forest-950 object-contain" : "h-full w-full object-cover"} /> : <span aria-hidden="true" className="grid h-full place-items-center font-display text-3xl font-bold text-bronze-400/30">KOSIVIRA</span>}
+                  {!n.illustrationAlt && <span className="absolute left-3 top-3 rounded-full bg-forest-950/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-bronze-300 backdrop-blur">{t(n.category)}</span>}
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  {n.illustrationAlt && <p className="text-xs text-white/70"><span className="font-semibold text-bronze-300">{n.category}</span> · Illustrative artwork</p>}
-                  <h3 className="mt-2 font-display text-[15px] font-bold leading-snug text-white group-hover:text-bronze-300">{n.title}</h3>
-                  <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-white/55">{n.excerpt}</p>
-                  <button type="button" onClick={() => setOpen(n)} aria-label={"Read article · " + n.title} className="mt-auto inline-flex items-center gap-1 pt-3 text-xs font-semibold text-bronze-400 after:absolute after:inset-0 transition group-hover:gap-2">
-                    Read article <ArrowRight className="h-3.5 w-3.5" weight="bold" />
+                  {n.illustrationAlt && <p className="text-xs text-white/70"><span className="font-semibold text-bronze-300">{t(n.category)}</span>{" "}{t("· Illustrative artwork")}</p>}
+                  <h3 className="mt-2 font-display text-[15px] font-bold leading-snug text-white group-hover:text-bronze-300">{t(n.title)}</h3>
+                  <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-white/55">{t(n.excerpt)}</p>
+                  <button type="button" onClick={() => setOpen(n)} aria-label={t("Read article") + " · " + t(n.title)} className="mt-auto inline-flex items-center gap-1 pt-3 text-xs font-semibold text-bronze-400 after:absolute after:inset-0 transition group-hover:gap-2">{t("Read article")}{" "}<ArrowRight className="h-3.5 w-3.5" weight="bold" />
                   </button>
                 </div>
               </article>
@@ -342,25 +333,26 @@ function NewsHub() {
 }
 
 export default function PartnershipAndNews({ prefill }: { prefill: string }) {
+  const { t } = useT();
   return (
     <>
       <PartnershipForm prefill={prefill} />
       <SocialImpact />
       <section id="sustainability" className="border-t border-white/5 bg-forest-900/40 py-16">
         <div className="mx-auto max-w-7xl px-5">
-          <h2 className="font-display text-3xl font-bold">Sustainability & Responsible Enterprise</h2>
-          <p className="mt-4 max-w-3xl leading-relaxed text-white/70">Our commitments for future development include environmental protection, energy efficiency and renewable energy, water conservation, responsible manufacturing and packaging, responsible waste management and circular design. Accessibility, inclusive innovation, community development and ethical business practices guide how we assess new opportunities.</p>
+          <h2 className="font-display text-3xl font-bold">{t("Sustainability & Responsible Enterprise")}</h2>
+          <p className="mt-4 max-w-3xl leading-relaxed text-white/70">{t("Our commitments for future development include environmental protection, energy efficiency and renewable energy, water conservation, responsible manufacturing and packaging, responsible waste management and circular design. Accessibility, inclusive innovation, community development and ethical business practices guide how we assess new opportunities.")}</p>
         </div>
       </section>
       <section id="governance" className="border-t border-white/5 bg-forest-950 py-12">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-2">
           <div>
-            <h2 className="font-display text-2xl font-bold">Corporate Governance</h2>
-            <p className="mt-3 text-sm leading-relaxed text-white/70">Kosivira Golden Horizon Limited is a registered Nigerian company led by its founder and Executive Director, Favour Ezeonyebuchi. Transparency, accountable leadership and ethical business practices guide its approach to future growth.</p>
+            <h2 className="font-display text-2xl font-bold">{t("Corporate Governance")}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-white/70">{t("Kosivira Golden Horizon Limited is a registered Nigerian company led by its founder and Executive Director, Favour Ezeonyebuchi. Transparency, accountable leadership and ethical business practices guide its approach to future growth.")}</p>
           </div>
           <div id="confidentiality" className="scroll-mt-24">
-            <h2 className="font-display text-2xl font-bold">Confidentiality</h2>
-            <p className="mt-3 text-sm leading-relaxed text-white/70">Please use public enquiry forms for an initial description only. For confidential research, proprietary specifications or sensitive documents, contact KOSIVIRA first to agree how to share them.</p>
+            <h2 className="font-display text-2xl font-bold">{t("Confidentiality")}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-white/70">{t("Please use public enquiry forms for an initial description only. For confidential research, proprietary specifications or sensitive documents, contact KOSIVIRA first to agree how to share them.")}</p>
           </div>
         </div>
       </section>

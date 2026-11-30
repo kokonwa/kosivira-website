@@ -38,5 +38,6 @@
     byId("save-profile").addEventListener("click",()=>{byId("qr-reference").textContent="DP-DEMO-"+String(Math.floor(10000+Math.random()*89999))+" · "+profile.plate;renderDocs();show("qr")});
     byId("restart").addEventListener("click",()=>{Object.assign(profile,{name:"",email:"",phone:"",vehicle:"",plate:"",colour:"",documents:[]});byId("account-form").reset();byId("vehicle-form").reset();byId("document-form").reset();byId("document-outcome").textContent="";renderDocs();byId("app").classList.remove("active");byId("welcome").classList.add("active");window.scrollTo({top:0,behavior:"smooth"})});
   </script>
+  <script src="./demo-language.js"></script>
 </body>
 </html>

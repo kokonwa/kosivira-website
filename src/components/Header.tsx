@@ -57,7 +57,6 @@ function LanguageSwitcher() {
             transition={{ duration: 0.16 }}
             className="absolute right-0 z-50 mt-2 w-40 overflow-hidden rounded-xl border border-bronze-600/30 bg-forest-900 py-1 shadow-2xl shadow-black/50"
           >
-            <li className="px-4 py-2 text-xs text-white/65">{t("languageHint")}</li>
             {LANGS.map((l) => (
               <li key={l.code}>
                 <button
@@ -197,7 +196,7 @@ function Hero() {
       >
         <img
           src={HERO_IMAGE}
-          alt="Illustration of a future industrial landscape"
+          alt={t("Illustration of a future industrial landscape")}
           fetchPriority="high"
           className="h-full w-full object-cover"
         />
@@ -279,14 +278,13 @@ function Hero() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
             >
-              <WhatsappLogo className="h-4 w-4" weight="fill" /> WhatsApp Us
-            </a>
+              <WhatsappLogo className="h-4 w-4" weight="fill" />{" "}{t("WhatsApp Us")}</a>
           )}
         </div>
 
         <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-bronze-300">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-bronze-500/30 bg-forest-950/70 px-3 py-1.5">
-            <MapPin className="h-4 w-4" weight="fill" /> {t("foundedIn")} {HEADQUARTERS}
+            <MapPin className="h-4 w-4" weight="fill" /> {t("foundedIn")} {t(HEADQUARTERS)}
           </span>
         </div>
 

@@ -61,7 +61,7 @@ export const NEWS: NewsArticle[] = [
   { id: "n11", title: "Sustainability and Responsible Enterprise", category: "Sustainability", excerpt: "Commitments to guide future development.", body: "KOSIVIRA aims to consider energy and water efficiency, circular materials, responsible packaging, accessibility and community welfare as its projects develop.", image: import.meta.env.BASE_URL + "newsroom-sustainability.webp", illustrationAlt: "Solar panels, a wind turbine, a seedling and a recycling bin" },
 ];
 
-// ---------- i18n (UI chrome only) ----------
+// ---------- Corporate translations ----------
 type Dict = Record<string, string>;
 export const LANGS: { code: Lang; label: string }[] = [
   { code: "en", label: "English" },
@@ -88,7 +88,6 @@ export const TRANSLATIONS: Record<Lang, Dict> = {
     industries: "Industries",
     exploreServices: "Explore Our Services",
     language: "Language",
-    languageHint: "Changes site navigation and selected content.",
     businessVision: "One Vision. Multiple Industries.",
     businessIntro: "Advancing engineering, technology and enterprise through strategic development across multiple industries.",
     innovationHeading: "What We Are Building",
@@ -122,7 +121,6 @@ export const TRANSLATIONS: Record<Lang, Dict> = {
     industries: "Industries",
     exploreServices: "Découvrir nos services",
     language: "Langue",
-    languageHint: "Modifie la navigation et certains contenus.",
     businessVision: "Une vision. Plusieurs industries.",
     businessIntro: "Faire progresser l’ingénierie, la technologie et l’entreprise dans plusieurs secteurs.",
     innovationHeading: "Ce que nous développons",
@@ -156,7 +154,6 @@ export const TRANSLATIONS: Record<Lang, Dict> = {
     industries: "Branchen",
     exploreServices: "Unsere Leistungen entdecken",
     language: "Sprache",
-    languageHint: "Ändert die Navigation und ausgewählte Inhalte.",
     businessVision: "Eine Vision. Viele Branchen.",
     businessIntro: "Wir fördern Ingenieurwesen, Technologie und Unternehmertum in mehreren Branchen.",
     innovationHeading: "Woran wir arbeiten",
@@ -190,7 +187,6 @@ export const TRANSLATIONS: Record<Lang, Dict> = {
     industries: "Industrias",
     exploreServices: "Explorar nuestros servicios",
     language: "Idioma",
-    languageHint: "Cambia la navegación y algunos contenidos.",
     businessVision: "Una visión. Múltiples industrias.",
     businessIntro: "Impulsamos la ingeniería, la tecnología y la empresa en varias industrias.",
     innovationHeading: "Lo que estamos desarrollando",
@@ -224,7 +220,6 @@ export const TRANSLATIONS: Record<Lang, Dict> = {
     industries: "Indústrias",
     exploreServices: "Explorar os nossos serviços",
     language: "Idioma",
-    languageHint: "Altera a navegação e alguns conteúdos.",
     businessVision: "Uma visão. Várias indústrias.",
     businessIntro: "Promovemos a engenharia, a tecnologia e a atividade empresarial em várias indústrias.",
     innovationHeading: "O que estamos a desenvolver",

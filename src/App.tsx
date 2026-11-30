@@ -27,6 +27,7 @@ const VALUES = [
 ];
 
 function About() {
+  const { t } = useT();
   return (
     <section id="about" className="relative border-t border-white/5 bg-forest-900/40 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5">
@@ -36,30 +37,22 @@ function About() {
             viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55, ease: "easeOut" }}
           >
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-bronze-400">
-              <MapPin className="h-4 w-4" weight="fill" /> About {LEGAL_NAME}
+              <MapPin className="h-4 w-4" weight="fill" />{" "}{t("About")}{" "}{LEGAL_NAME}
             </p>
-            <h2 className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold leading-[1.1] text-white">
-              An enterprise built for <span className="text-gradient-gold">generational impact</span>
+            <h2 className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold leading-[1.1] text-white">{t("An enterprise built for")}{" "}<span className="text-gradient-gold">{t("generational impact")}</span>
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-white/70">
-              {LEGAL_NAME} is an emerging global enterprise founded in Nigeria with a long-term vision to advance engineering, technology, innovation, manufacturing and sustainable industrial development across multiple industries.
-              Our journey begins with digital services, technology development and research. This commercial foundation supports future expansion into engineering, manufacturing, agriculture, healthcare, infrastructure, education, energy and commerce.
-              Through research, entrepreneurship and responsible investment, KOSIVIRA aspires to build businesses that improve everyday life and create economic opportunities.
-            </p>
+              {LEGAL_NAME}{" "}{t("is an emerging global enterprise founded in Nigeria with a long-term vision to advance engineering, technology, innovation, manufacturing and sustainable industrial development across multiple industries. Our journey begins with digital services, technology development and research. This commercial foundation supports future expansion into engineering, manufacturing, agriculture, healthcare, infrastructure, education, energy and commerce. Through research, entrepreneurship and responsible investment, KOSIVIRA aspires to build businesses that improve everyday life and create economic opportunities.")}</p>
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="rounded-2xl border border-bronze-600/25 bg-forest-950/50 p-5">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-bronze-300">Our Mission</div>
-                <h3 className="mt-2 font-display text-lg font-bold text-white">Engineering the Future</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-white/70">
-                  To develop practical solutions, innovative technologies, responsible businesses and industrial capabilities that improve everyday life, create economic opportunities and contribute to sustainable global development.
-                </p>
+                <div className="text-[11px] font-bold uppercase tracking-wider text-bronze-300">{t("Our Mission")}</div>
+                <h3 className="mt-2 font-display text-lg font-bold text-white">{t("Engineering the Future")}</h3>
+                <p className="mt-2 text-[13px] leading-relaxed text-white/70">{t("To develop practical solutions, innovative technologies, responsible businesses and industrial capabilities that improve everyday life, create economic opportunities and contribute to sustainable global development.")}</p>
               </div>
               <div className="rounded-2xl border border-bronze-600/25 bg-forest-950/50 p-5">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-bronze-300">Our Vision</div>
-                <h3 className="mt-2 font-display text-lg font-bold text-white">Shaping Intelligent Living</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-white/70">
-                  To build a globally recognized, diversified enterprise that advances engineering, technology, industry and human development through innovation and sustainable growth.
-                </p>
+                <div className="text-[11px] font-bold uppercase tracking-wider text-bronze-300">{t("Our Vision")}</div>
+                <h3 className="mt-2 font-display text-lg font-bold text-white">{t("Shaping Intelligent Living")}</h3>
+                <p className="mt-2 text-[13px] leading-relaxed text-white/70">{t("To build a globally recognized, diversified enterprise that advances engineering, technology, industry and human development through innovation and sustainable growth.")}</p>
               </div>
             </div>
           </motion.div>
@@ -75,8 +68,8 @@ function About() {
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-bronze-300/20 to-forest-700 text-bronze-300">
                   <SectorIcon name={v.icon} className="h-6 w-6" weight="fill" />
                 </span>
-                <h3 className="mt-4 font-display text-[15px] font-bold text-white">{v.title}</h3>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-white/60">{v.text}</p>
+                <h3 className="mt-4 font-display text-[15px] font-bold text-white">{t(v.title)}</h3>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-white/60">{t(v.text)}</p>
               </motion.div>
             ))}
           </div>
@@ -107,11 +100,9 @@ function FooterAndContact({ isServicesPage }: { isServicesPage: boolean }) {
               <img src={`${import.meta.env.BASE_URL}kosivira-silver-emblem.webp`} alt="" className="h-12 w-12 shrink-0 object-contain" />
               <span className="font-display text-lg font-bold text-white">{LEGAL_NAME}</span>
             </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/55">
-              Kosivira Golden Horizon Limited is an emerging global enterprise advancing engineering, technology, innovation and sustainable industrial development across Africa and beyond.
-            </p>
-            <p className="mt-3 text-sm font-semibold text-bronze-300">Building the Golden Horizon of Industry.</p>
-            <p className="mt-1 text-sm text-white/70">Born in Africa. Built for the World.</p>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/55">{t("Kosivira Golden Horizon Limited is an emerging global enterprise advancing engineering, technology, innovation and sustainable industrial development across Africa and beyond.")}</p>
+            <p className="mt-3 text-sm font-semibold text-bronze-300">{t("Building the Golden Horizon of Industry.")}</p>
+            <p className="mt-1 text-sm text-white/70">{t("Born in Africa. Built for the World.")}</p>
             <div className="mt-5">
               <div className="text-[11px] font-bold uppercase tracking-wider text-bronze-400">{t("Corporate Briefing")}</div>
               <div className="mt-2"><Newsletter /></div>
@@ -119,7 +110,7 @@ function FooterAndContact({ isServicesPage }: { isServicesPage: boolean }) {
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
-            {groups.map((group) => <nav key={group.title} aria-label={group.title}>
+            {groups.map((group) => <nav key={group.title} aria-label={t(group.title)}>
               <h2 className="text-xs font-bold uppercase tracking-wider text-bronze-400">{t(group.title)}</h2>
               <ul className="mt-3 space-y-2">{group.links.map(([label, href]) => <li key={label}><a href={href.startsWith("#") && isServicesPage && href !== "#contact" ? import.meta.env.BASE_URL + href : href} className="text-sm text-white/70 hover:text-bronze-300">{t(label)}</a></li>)}</ul>
             </nav>)}
@@ -136,7 +127,7 @@ function FooterAndContact({ isServicesPage }: { isServicesPage: boolean }) {
                   <WhatsappLogo className="mt-0.5 h-5 w-5 shrink-0 text-bronze-400" weight="fill" /> WhatsApp
                 </a>
               )}
-              <a href={isServicesPage ? "#enquiry" : DIGITAL_SERVICES_URL + "#enquiry"} className="text-bronze-300 underline">Send a business enquiry</a>
+              <a href={isServicesPage ? "#enquiry" : DIGITAL_SERVICES_URL + "#enquiry"} className="text-bronze-300 underline">{t("Send a business enquiry")}</a>
               {CONTACT_PHONES.map((phone) => (
                 <a key={phone.href} href={phone.href} className="flex items-start gap-3 transition hover:text-bronze-300">
                   <Phone className="mt-0.5 h-5 w-5 shrink-0 text-bronze-400" weight="fill" /> {phone.label}
@@ -145,7 +136,7 @@ function FooterAndContact({ isServicesPage }: { isServicesPage: boolean }) {
               <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-bronze-400" weight="fill" />
                 <div>
-                  <p className="font-semibold text-white">Founded in {HEADQUARTERS}.</p>
+                  <p className="font-semibold text-white">{t("Founded in")}{" "}{t(HEADQUARTERS)}.</p>
                 </div>
               </div>
             </div>
@@ -161,10 +152,9 @@ function FooterAndContact({ isServicesPage }: { isServicesPage: boolean }) {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-center sm:flex-row sm:text-left">
-          <p className="text-xs text-white/40">© {new Date().getFullYear()} {LEGAL_NAME}. All rights reserved.</p>
+          <p className="text-xs text-white/40">© {new Date().getFullYear()} {LEGAL_NAME}{t(". All rights reserved.")}</p>
           <div className="flex items-center gap-2 text-xs text-white/40">
-            <ShieldCheck className="h-4 w-4 text-bronze-400" weight="fill" /> Responsible Enterprise
-          </div>
+            <ShieldCheck className="h-4 w-4 text-bronze-400" weight="fill" />{" "}{t("Responsible Enterprise")}</div>
         </div>
       </div>
     </footer>
@@ -185,8 +175,7 @@ export default function App() {
 
   useEffect(() => {
     try { window.localStorage.setItem("kosivira-lang", lang); } catch { /* Language remains available for this page. */ }
-    // The corporate articles and service descriptions are authored in English.
-    document.documentElement.lang = "en";
+      document.documentElement.lang = lang;
   }, [lang]);
 
   const value = useMemo(
@@ -198,6 +187,8 @@ export default function App() {
     [lang]
   );
 
+  const { t } = value;
+
   return (
     <LanguageContext.Provider value={value}>
       <MotionConfig reducedMotion="user">
@@ -208,14 +199,14 @@ export default function App() {
           <About />
           <section id="operations" className="border-t border-white/5 bg-forest-950 px-5 py-16 sm:py-20">
             <div className="mx-auto max-w-7xl">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-bronze-400">Founded in Nigeria</p>
-              <h2 className="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">Corporate Origins & Global Vision</h2>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-bronze-400">{t("Founded in Nigeria")}</p>
+              <h2 className="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">{t("Corporate Origins & Global Vision")}</h2>
               <div className="mt-6 flex items-start gap-4 rounded-2xl border border-bronze-600/25 bg-forest-900/50 p-5 sm:p-6">
                 <MapPin className="mt-1 h-6 w-6 shrink-0 text-bronze-300" weight="fill" aria-hidden="true" />
                 <div>
-                  <h3 className="font-display text-xl font-bold text-white">{HEADQUARTERS}</h3>
-                  <p className="mt-1 text-sm font-semibold text-bronze-300">Founding location</p>
-                  <p className="mt-2 text-sm leading-relaxed text-white/70">Founded in Nigeria with a global outlook, KOSIVIRA is building the foundation for future commercial, technological and industrial expansion across Africa and international markets.</p>
+                  <h3 className="font-display text-xl font-bold text-white">{t(HEADQUARTERS)}</h3>
+                  <p className="mt-1 text-sm font-semibold text-bronze-300">{t("Founding location")}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">{t("Founded in Nigeria with a global outlook, KOSIVIRA is building the foundation for future commercial, technological and industrial expansion across Africa and international markets.")}</p>
                 </div>
               </div>
             </div>

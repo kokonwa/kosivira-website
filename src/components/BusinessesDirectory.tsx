@@ -54,24 +54,23 @@ function SectorModal({ area, onClose, onPropose }: { area: BusinessArea; onClose
               <SectorIcon name={area.icon} className="h-6 w-6" weight="fill" />
             </span>
             <span className={`rounded-full border px-3 py-1 text-[11px] font-bold ${STAGE_STYLE[area.stage]}`}>
-              {area.stage}
+              {t(area.stage)}
             </span>
           </div>
         </div>
 
         <div className="p-6">
-          <h3 id="industry-dialog-title" className="font-display text-2xl font-bold text-white">{area.title}</h3>
-          <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-bronze-400">{area.category}</p>
-          {area.ventures && <ul className="mt-4 flex flex-wrap gap-2">{area.ventures.map((venture) => <li key={venture.name} className="rounded-full border border-bronze-500/40 px-3 py-1 text-xs font-semibold text-bronze-300">{venture.name} · Future venture</li>)}</ul>}
-          <p className="mt-4 text-sm leading-relaxed text-white/75">{area.detail}</p>
-          {area.ventures?.map((venture) => venture.image && <figure key={venture.name} className="mt-4 max-w-xs overflow-hidden rounded-xl border border-white/10"><img src={venture.image} alt="Illustration of automotive brake parts and alternators" width={380} height={337} loading="lazy" className="aspect-video w-full object-cover" /><figcaption className="p-2 text-xs text-white/65">{venture.name} · {t("conceptArtwork")}</figcaption></figure>)}
-          {area.image && <p className="mt-2 text-xs text-white/60">Illustration of this strategic area.</p>}
+          <h3 id="industry-dialog-title" className="font-display text-2xl font-bold text-white">{t(area.title)}</h3>
+          <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-bronze-400">{t(area.category)}</p>
+          {area.ventures && <ul className="mt-4 flex flex-wrap gap-2">{area.ventures.map((venture) => <li key={venture.name} className="rounded-full border border-bronze-500/40 px-3 py-1 text-xs font-semibold text-bronze-300">{venture.name}{" "}{t("· Future venture")}</li>)}</ul>}
+          <p className="mt-4 text-sm leading-relaxed text-white/75">{t(area.detail)}</p>
+          {area.ventures?.map((venture) => venture.image && <figure key={venture.name} className="mt-4 max-w-xs overflow-hidden rounded-xl border border-white/10"><img src={venture.image} alt={t("Illustration of automotive brake parts and alternators")} width={380} height={337} loading="lazy" className="aspect-video w-full object-cover" /><figcaption className="p-2 text-xs text-white/65">{venture.name} · {t("conceptArtwork")}</figcaption></figure>)}
+          {area.image && <p className="mt-2 text-xs text-white/60">{t("Illustration of this strategic area.")}</p>}
 
           <div className="mt-5 rounded-xl border border-bronze-600/20 bg-forest-800/40 p-4">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-bronze-300">
-              <Check className="h-4 w-4" weight="bold" /> Future opportunity
-            </div>
-            <p className="mt-2 text-sm text-white/75">{area.outlook}</p>
+              <Check className="h-4 w-4" weight="bold" />{" "}{t("Future opportunity")}</div>
+            <p className="mt-2 text-sm text-white/75">{t(area.outlook)}</p>
           </div>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -116,14 +115,11 @@ export default function BusinessesDirectory({ onPropose }: { onPropose: (s: stri
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-bronze-400">
               <MapPin className="h-4 w-4" weight="fill" /> {t("sectors")}
             </p>
-            <h2 className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold leading-tight text-white">
-              Industries <span className="text-gradient-gold">We Aspire to Build</span>
+            <h2 className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold leading-tight text-white">{t("Industries")}{" "}<span className="text-gradient-gold">{t("We Aspire to Build")}</span>
             </h2>
-            <p className="mt-3 max-w-2xl text-sm text-white/60">
-              Explore our future ventures and their development stages. Industry images are illustrative.
-            </p>
+            <p className="mt-3 max-w-2xl text-sm text-white/60">{t("Explore our future ventures and their development stages. Industry images are illustrative.")}</p>
           </div>
-          <p role="status" className="text-sm font-semibold text-white/65">{filtered.length} of {BUSINESS_AREAS.length} sectors</p>
+          <p role="status" className="text-sm font-semibold text-white/65">{filtered.length}{" "}{t("of")}{" "}{BUSINESS_AREAS.length}{" "}{t("sectors")}</p>
         </div>
 
         {/* Category filter */}
@@ -139,13 +135,13 @@ export default function BusinessesDirectory({ onPropose }: { onPropose: (s: stri
                   : "border-white/10 bg-forest-900/60 text-white/60 hover:border-bronze-600/40 hover:text-white"
               }`}
             >
-              {c === "All" ? t("all") : c}
+              {c === "All" ? t("all") : t(c)}
             </button>
           ))}
         </div>
         {/* Stage filter */}
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-white/40">Stage:</span>
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-white/40">{t("Stage:")}</span>
           {(["All", ...STAGES] as const).map((s) => (
             <button
               key={s}
@@ -179,20 +175,20 @@ export default function BusinessesDirectory({ onPropose }: { onPropose: (s: stri
                     <SectorIcon name={a.icon} className="h-5 w-5" weight="fill" />
                   </span>
                   <span className={`absolute bottom-3 left-3 rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${STAGE_STYLE[a.stage]}`}>
-                    {a.stage}
+                    {t(a.stage)}
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-4">
                   <h3 className="font-display text-[15px] font-bold leading-snug text-white group-hover:text-bronze-300">
-                    {a.title}
+                    {t(a.title)}
                   </h3>
-                  {a.ventures && <ul aria-label="Proposed ventures" className="mt-2 flex flex-wrap gap-1.5">{a.ventures.map((venture) => <li key={venture.name} className="rounded-full border border-bronze-500/35 px-2 py-1 text-[11px] font-semibold text-bronze-300">{venture.name}</li>)}</ul>}
-                  <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-white/55">{a.summary}</p>
+                  {a.ventures && <ul aria-label={t("Proposed ventures")} className="mt-2 flex flex-wrap gap-1.5">{a.ventures.map((venture) => <li key={venture.name} className="rounded-full border border-bronze-500/35 px-2 py-1 text-[11px] font-semibold text-bronze-300">{venture.name}</li>)}</ul>}
+                  <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-white/55">{t(a.summary)}</p>
                   <div className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-bronze-400/80">
-                    {a.category}
+                    {t(a.category)}
                   </div>
                   <div className="mt-auto pt-3">
-                    <button type="button" aria-label={t("details") + " · " + a.title} onClick={() => setActive(a)} className="inline-flex items-center gap-1 text-xs font-semibold text-white/70 after:absolute after:inset-0 transition group-hover:gap-2 group-hover:text-bronze-300">
+                    <button type="button" aria-label={t("details") + " · " + t(a.title)} onClick={() => setActive(a)} className="inline-flex items-center gap-1 text-xs font-semibold text-white/70 after:absolute after:inset-0 transition group-hover:gap-2 group-hover:text-bronze-300">
                       {t("details")} <ArrowRight className="h-3.5 w-3.5" weight="bold" />
                     </button>
                   </div>
@@ -203,9 +199,7 @@ export default function BusinessesDirectory({ onPropose }: { onPropose: (s: stri
         </motion.div>
 
         {filtered.length === 0 && (
-          <div className="mt-12 rounded-2xl border border-white/10 bg-forest-900/40 p-10 text-center text-sm text-white/50">
-            No sectors match these filters.
-          </div>
+          <div className="mt-12 rounded-2xl border border-white/10 bg-forest-900/40 p-10 text-center text-sm text-white/50">{t("No sectors match these filters.")}</div>
         )}
       </div>
 

@@ -53,7 +53,7 @@ export default function BusinessHub({ onPropose }: { onPropose: (sector: string)
         {category === "services" && (
           <article className="mt-7 rounded-2xl border border-bronze-600/25 bg-forest-900/60 p-6">
             <p className="text-xs font-bold uppercase tracking-wider text-bronze-300">{t("servicesStage")}</p>
-            <h3 className="mt-2 font-display text-2xl font-bold">Kosivira Digital Services</h3>
+            <h3 className="mt-2 font-display text-2xl font-bold">{t("Kosivira Digital Services")}</h3>
             <p className="mt-3 max-w-2xl text-white/70">{t("servicesIntro")}</p>
             <a href={DIGITAL_SERVICES_URL} className="mt-5 inline-block rounded-full bg-bronze-400 px-5 py-2.5 font-bold text-forest-950">{t("exploreServices")}</a>
           </article>
@@ -61,24 +61,24 @@ export default function BusinessHub({ onPropose }: { onPropose: (sector: string)
         {category === "innovation" && (
           <div className="mt-7">
             <h3 className="font-display text-2xl font-bold">{t("innovationHeading")}</h3>
-            <p className="mt-3 text-white/70">KOSIVIRA explores emerging technologies and engineering opportunities to develop practical solutions that address real-world challenges and improve everyday life.</p>
+            <p className="mt-3 text-white/70">{t("KOSIVIRA explores emerging technologies and engineering opportunities to develop practical solutions that address real-world challenges and improve everyday life.")}</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {projects.map((project) => (
                 <article key={project.name} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-forest-900/60 transition hover:border-bronze-500/40">
                   <div className="overflow-hidden bg-forest-950">
-                    <img src={import.meta.env.BASE_URL + project.image} alt={project.alt} width={380} height={356} loading="lazy" decoding="async" className="aspect-[380/356] w-full object-contain motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.025]" />
+                    <img src={import.meta.env.BASE_URL + project.image} alt={t(project.alt)} width={380} height={356} loading="lazy" decoding="async" className="aspect-[380/356] w-full object-contain motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.025]" />
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                   <p className="mb-2 text-xs text-white/65">{t("conceptArtwork")}</p>
                   <p className="text-xs font-semibold text-bronze-300">{t(project.stage)}</p>
                   <h4 className="mt-2 font-display text-xl font-bold">{project.name}</h4>
                   <p className="mt-2 text-sm leading-relaxed pb-4 text-white/70">{t(project.descriptionKey) === project.descriptionKey ? project.detail : t(project.descriptionKey)}</p>
-                  {(project.url || project.file) && <a className="mt-auto self-start rounded-full border border-bronze-500/60 px-4 py-2 text-sm font-bold text-bronze-300 hover:bg-bronze-500/15" aria-label={"Open " + project.name + " demo"} href={project.url ?? import.meta.env.BASE_URL + project.file}>{t("exploreDemo")}</a>}
+                  {(project.url || project.file) && <a className="mt-auto self-start rounded-full border border-bronze-500/60 px-4 py-2 text-sm font-bold text-bronze-300 hover:bg-bronze-500/15" aria-label={t("Open {project} demo").replace("{project}", project.name)} href={project.url ?? import.meta.env.BASE_URL + project.file}>{t("exploreDemo")}</a>}
                   </div>
                 </article>
               ))}
             </div>
-            <p className="mt-6 text-sm leading-relaxed text-white/65">Strategic research interests include AI, robotics, mechanical, electrical and metallurgical engineering, industrial automation, microelectronics, embedded systems, consumer electronics, smart devices, advanced manufacturing, sustainable technologies, mobility and accessibility.</p>
+            <p className="mt-6 text-sm leading-relaxed text-white/65">{t("Strategic research interests include AI, robotics, mechanical, electrical and metallurgical engineering, industrial automation, microelectronics, embedded systems, consumer electronics, smart devices, advanced manufacturing, sustainable technologies, mobility and accessibility.")}</p>
           </div>
         )}
       </div>
