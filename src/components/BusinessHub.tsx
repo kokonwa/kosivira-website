@@ -16,7 +16,7 @@ const projects = [
   { name: "Kosivira Connect", stage: "Digital Demonstration", file: "kosivira-connect.html", detail: "A proposed device registration and ownership platform with QR and serial-number registration, records and post-purchase support." },
   { name: "Kosivira Secure", stage: "Digital Demonstration", file: "kosivira-connect.html", detail: "Connect's proposed security capability covers ownership verification, recovery, location and authorized locking or unlocking. Remote management depends on supported hardware, operating-system permissions, manufacturer integrations and partnerships." },
   { name: "Kosivira DrivePass", stage: "Digital Demonstration", file: "kosivira-drivepass.html", detail: "A vehicle records and ownership-support concept. The demo illustrates a document workflow using fictional data." },
-  { name: "Blind Date", stage: "Concept", detail: "A social connection platform exploring avatar-based interactions and optional identity reveal, so meaningful connections can begin before physical appearance." },
+  { name: "Blind Date", stage: "Digital Demonstration", url: "https://blind-date.f-ezeonyebuchi5864.workers.dev/", detail: "A social connection platform exploring avatar-based interactions and optional identity reveal, so meaningful connections can begin before physical appearance." },
   { name: "Test A", stage: "Research & Exploration", detail: "A future engineering research initiative exploring automotive engineering, intelligent mobility and autonomous systems." },
 ];
 
@@ -68,7 +68,7 @@ export default function BusinessHub({ onPropose }: { onPropose: (sector: string)
                   <p className="text-xs font-semibold text-bronze-300">{project.stage}</p>
                   <h4 className="mt-2 font-display text-xl font-bold">{project.name}</h4>
                   <p className="mt-2 text-sm leading-relaxed text-white/70">{project.detail}</p>
-                  {project.file && <a className="mt-4 inline-block text-sm font-semibold text-bronze-300 underline" href={import.meta.env.BASE_URL + project.file}>Open {project.name} demo</a>}
+                  {(project.url || project.file) && <a className="mt-4 inline-block text-sm font-semibold text-bronze-300 underline" href={project.url ?? import.meta.env.BASE_URL + project.file}>Open {project.name} demo</a>}
                 </article>
               ))}
             </div>

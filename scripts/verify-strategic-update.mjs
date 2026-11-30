@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { mkdir } from "node:fs/promises";
 import { spawn } from "node:child_process";
 import { chromium } from "playwright";
 
@@ -15,17 +16,20 @@ try {
   }
 
   browser = await chromium.launch();
+  await mkdir("review-screenshots", { recursive: true });
   for (const width of [390, 768, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+    page.setDefaultTimeout(12_000);
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(origin, { waitUntil: "domcontentloaded" });
     await page.getByRole("heading", { name: "Building the Golden Horizon of Industry" }).waitFor();
     await page.getByRole("link", { name: "Explore Our Services" }).first().waitFor();
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Homepage must fit the viewport");
+    await page.screenshot({ path: "review-screenshots/home-" + width + ".png", animations: "disabled" });
     const navbar = page.locator("header");
     if (width < 1280) await navbar.getByRole("button", { name: "Menu" }).click();
-    await navbar.getByText("Our Businesses", { exact: true }).click();
+    await navbar.locator("summary:visible").filter({ hasText: "Our Businesses" }).click();
     await navbar.getByRole("link", { name: "Industries" }).click();
     await page.getByText("23 of 23 sectors").waitFor();
     await page.getByRole("button", { name: "Pre-launch Planning", exact: true }).click();
@@ -41,13 +45,44 @@ try {
     await page.goto(origin + "/#innovation");
     const demos = page.locator("#businesses").getByRole("link", { name: /^Open .* demo$/ });
     await demos.first().waitFor();
-    assert.equal(await demos.count(), 4);
+    assert.equal(await demos.count(), 5);
     for (const link of await demos.all()) {
       const href = await link.getAttribute("href");
+      if (href.startsWith("https://")) {
+        assert.equal(href, "https://blind-date.f-ezeonyebuchi5864.workers.dev/");
+        continue;
+      }
       const response = await page.request.get(new URL(href, origin).href);
       assert(response.ok(), href);
       assert.match(await response.text(), /<title>[^<]*(DetectAid|Connect|DrivePass)/i);
     }
+
+    await page.goto(origin + "/detectaid.html");
+    await page.getByRole("heading", { name: "Prototype test bench" }).waitFor();
+    await page.locator("#distance").press("End");
+    assert.notEqual(await page.locator("#meters").textContent(), "3.00 m");
+    await page.goto(origin + "/kosivira-connect.html");
+    await page.getByLabel("Fictional serial number").fill("KC-DEMO-1001");
+    await page.getByRole("button", { name: "Register device", exact: true }).click();
+    await page.getByRole("tab", { name: "Kosivira Secure" }).click();
+    await page.getByRole("button", { name: "Lock selected device" }).click();
+    await page.getByRole("button", { name: "Confirm demo lock" }).click();
+    assert.match(await page.locator("#security-outcome").textContent(), /shown as locked in this demo/);
+    await page.goto(origin + "/kosivira-drivepass.html");
+    await page.getByRole("button", { name: "Create a demo profile" }).click();
+    await page.getByLabel(/Display name/).fill("Sample Person");
+    await page.getByLabel("Demo email").fill("sample@example.test");
+    await page.getByLabel("Demo phone").fill("0800 000 0000");
+    await page.getByRole("button", { name: "Continue to vehicle" }).click();
+    await page.getByLabel("Vehicle name or model").fill("Sample Car");
+    await page.getByLabel("Demo plate number").fill("DP-DEMO-001");
+    await page.getByLabel("Vehicle colour").fill("Gold");
+    await page.getByRole("button", { name: "Continue to documents" }).click();
+    await page.locator("#document-file").setInputFiles({ name: "fictional.pdf", mimeType: "application/pdf", buffer: Buffer.from("Fictional demo document") });
+    await page.getByRole("button", { name: "Add document", exact: true }).click();
+    await page.getByRole("button", { name: "Review and save profile" }).click();
+    await page.getByRole("button", { name: "Save demo profile and generate QR" }).click();
+    await page.getByRole("heading", { name: "Your fictional DrivePass QR view" }).waitFor();
 
     await page.goto(origin + "/#home");
     await page.getByRole("button", { name: "Language" }).click();
@@ -70,6 +105,7 @@ try {
     await page.goto(origin + "/digital-services.html");
     await page.getByRole("heading", { name: "Kosivira Digital Services", exact: true }).waitFor();
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Service page must fit the viewport");
+    await page.screenshot({ path: "review-screenshots/services-" + width + ".png", animations: "disabled" });
     await page.getByRole("link", { name: "Book a consultation" }).click();
     assert.equal(await page.getByLabel("Enquiry type").inputValue(), "Book a consultation");
     await page.getByLabel("Full name").fill("Preview check");

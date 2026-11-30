@@ -26,3 +26,9 @@ jobs:
       - run: npm install --no-save --no-audit --no-fund playwright
       - run: npx playwright install --with-deps chromium
       - run: node scripts/verify-strategic-update.mjs
+      - uses: actions/upload-artifact@v4
+        if: success() || failure()
+        with:
+          name: kosivira-review-screenshots
+          path: review-screenshots
+          if-no-files-found: ignore
