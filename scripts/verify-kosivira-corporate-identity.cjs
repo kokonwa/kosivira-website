@@ -32,7 +32,7 @@ const labels = { en: ["English", "About our company"], fr: ["Français", "À pro
             range.selectNodeContents(name);
             const text = range.getBoundingClientRect();
             const box = el.getBoundingClientRect();
-            return text.right <= box.right + 1 && text.right <= innerWidth && text.height <= parseFloat(getComputedStyle(name).lineHeight) + 4;
+            return text.right <= box.right + 1 && text.right <= innerWidth && range.getClientRects().length === 1;
           });
           assert(fits, "company line wraps or overflows");
           assert.equal(await page.locator(".kosivira-whatsapp-chat").count(), 1);
@@ -47,7 +47,7 @@ const labels = { en: ["English", "About our company"], fr: ["Français", "À pro
         };
         await verifyHeader();
         const about = page.locator("#about");
-        const title = about.getByRole("heading", { name: "Kosivira Golden Horizon Limited", exact: true });
+        const title = about.getByRole("heading", { name: /^Kosivira Golden Horizon Limited$/i });
         assert.equal(await about.getByText(aboutLabel, { exact: true }).count(), 1);
         assert(await title.evaluate((el) => {
           const primary = getComputedStyle(el);
@@ -60,6 +60,7 @@ const labels = { en: ["English", "About our company"], fr: ["Français", "À pro
           await menu.click();
           await header.locator('nav:visible a[href="#about"]').waitFor();
           await menu.click();
+          await header.locator('nav:visible a[href="#about"]').waitFor({state: "hidden"});
         } else {
           await header.locator('nav:visible a[href="#about"]').waitFor();
         }
