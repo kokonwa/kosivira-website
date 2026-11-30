@@ -135,9 +135,12 @@ try {
     await page.screenshot({ path: "review-screenshots/services-" + width + ".png", animations: "disabled" });
     const portfolio = page.locator("#portfolio");
     const portfolioImages = portfolio.locator("img");
-    assert.equal(await portfolioImages.count(), 6);
+    assert.equal(await portfolioImages.count(), 7);
     for (const img of await portfolioImages.all()) assert(await img.evaluate(async (image) => { image.loading = "eager"; await image.decode(); return image.naturalWidth > 0; }));
     assert.equal(await portfolio.getByRole("link", { name: /^View Project/ }).count(), 6);
+    await portfolio.getByRole("heading", { name: "Ageno Mining" }).waitFor();
+    assert.equal(await portfolio.getByRole("link", { name: /Ageno Mining/ }).count(), 0);
+    assert.equal(await portfolio.getByRole("link", { name: /View Website.*Innoeki/ }).getAttribute("href"), "https://innoekiclothingsinternational.it.com/");
     if (width === 1440) await portfolio.screenshot({ path: "review-screenshots/services-portfolio-1440.png", animations: "disabled" });
     await page.getByText("Can you improve an existing website?", { exact: true }).click();
     await page.getByText(/Include your site link/).waitFor();
