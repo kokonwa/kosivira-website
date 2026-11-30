@@ -27,6 +27,7 @@ try {
       const controls = page.locator("header");
       await controls.locator('button[aria-label][aria-expanded]').filter({ hasText: /^(EN|FR|DE|ES|PT)$/i }).click();
       const menu = controls.locator("ul").filter({ has: page.getByRole("button", { name: "Français", exact: true }) });
+      await menu.getByRole("button").last().waitFor();
       assert.deepEqual((await menu.getByRole("button").allTextContents()).map((value) => value.trim()), Object.values(choices));
       await menu.getByRole("button", { name, exact: true }).click();
       await page.waitForFunction((lang) => document.documentElement.lang === lang, language);

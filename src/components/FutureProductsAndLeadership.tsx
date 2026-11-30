@@ -45,7 +45,7 @@ export default function FutureProductsAndLeadership() {
               <div className="flex w-fit items-center gap-3 rounded-2xl border border-white/10 bg-forest-950/50 px-4 py-3">
                 <img src={`${import.meta.env.BASE_URL}kosivira-tech-mark.png`} alt={t("Kosivira Tech smart devices mark")} className="h-11 w-11 object-contain" />
                 <div>
-                  <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-bronze-300">{t("Kosivira Tech")}</div>
+                  <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-bronze-300">Kosivira Tech</div>
                   <div className="mt-0.5 text-xs text-white/60">{t("Smart Devices")}</div>
                 </div>
               </div>

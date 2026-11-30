@@ -130,7 +130,7 @@ function PartnershipForm({ prefill }: { prefill: string }) {
               ))}
               <ContactCard label={t("Email")} value={CONTACT_EMAIL} href={`mailto:${CONTACT_EMAIL}`} icon={<EnvelopeSimple weight="fill" />} />
               {WHATSAPP_LINK && (
-                <ContactCard label={t("WhatsApp")} value={t("Chat on WhatsApp")} href={WHATSAPP_LINK} icon={<WhatsappLogo weight="fill" />} external />
+                <ContactCard label="WhatsApp" value={t("Chat on WhatsApp")} href={WHATSAPP_LINK} icon={<WhatsappLogo weight="fill" />} external />
               )}
               <ContactCard label={t("Founded in")} value={t(HEADQUARTERS)} icon={<MapPin weight="fill" />} />
               <div className="flex flex-wrap gap-2 pt-2" aria-label={t("Social media")}>
@@ -152,8 +152,8 @@ function PartnershipForm({ prefill }: { prefill: string }) {
             <input type="hidden" name="_captcha" value="false" />
             <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field label={t("Full name") + " *"}><input className={inputCls} name="name" autoComplete="name" required value={data.name} onChange={set("name")} placeholder={t("Jane Doe")} /></Field>
-              <Field label={t("Email") + " *"}><input className={inputCls} name="email" type="email" autoComplete="email" required value={data.email} onChange={set("email")} placeholder={t("jane@company.com")} /></Field>
+              <Field label={t("Full name") + " *"}><input className={inputCls} name="name" autoComplete="name" required value={data.name} onChange={set("name")} placeholder="Jane Doe" /></Field>
+              <Field label={t("Email") + " *"}><input className={inputCls} name="email" type="email" autoComplete="email" required value={data.email} onChange={set("email")} placeholder="jane@company.com" /></Field>
               <Field label={t("Company")}><input className={inputCls} name="company" autoComplete="organization" value={data.company} onChange={set("company")} placeholder={t("Company / Fund")} /></Field>
               <Field label={t("Country")}><input className={inputCls} name="country" autoComplete="country-name" value={data.country} onChange={set("country")} placeholder={t("Nigeria")} /></Field>
               <Field label={t("Sector")}>
@@ -287,7 +287,7 @@ function NewsHub() {
               <Megaphone className="h-4 w-4" weight="fill" /> {t("news")}
             </p>
             <h2 className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold text-white">
-              <span className="text-gradient-gold">{t("Corporate Newsroom")}</span>
+              <span className="text-gradient-gold [overflow-wrap:anywhere]">{t("Corporate Newsroom")}</span>
             </h2>
           </Reveal>
         </div>
