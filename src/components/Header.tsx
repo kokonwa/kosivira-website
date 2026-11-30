@@ -97,7 +97,7 @@ function Navbar({ isServicesPage }: { isServicesPage: boolean }) {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-5">
+      <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-1.5 px-2.5 py-3 min-[360px]:gap-2 min-[360px]:px-3 sm:gap-4 sm:px-5">
         <a href={destination("home")} onClick={() => setMenu(false)} className="kosivira-brand font-display">
           <img src={`${import.meta.env.BASE_URL}kosivira-silver-emblem.webp`} alt="" width="48" height="48" />
           <span className="kosivira-brand-wordmark">
