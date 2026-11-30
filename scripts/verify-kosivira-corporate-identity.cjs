@@ -22,7 +22,7 @@ const labels = { en: ["English", "About our company"], fr: ["Français", "À pro
           const brand = page.locator(".kosivira-brand").first();
           assert.equal(await brand.locator(".kosivira-brand-name").textContent(), "KOSIVIRA");
           assert.equal(await brand.locator(".kosivira-brand-company").textContent(), "GOLDEN HORIZON LIMITED");
-          assert((await brand.locator(".kosivira-brand-tagline").textContent()).includes(" · "));
+          assert((await brand.locator(".kosivira-brand-tagline").textContent()).replace(/\s/g, " ").includes(" · "));
           if (lang !== "en") assert(!(await brand.locator(".kosivira-brand-tagline").textContent()).startsWith("Engineering"));
           assert((await brand.locator("img").getAttribute("src")).endsWith("kosivira-silver-emblem.webp"));
           await brand.locator("img").evaluate((image) => image.decode());
