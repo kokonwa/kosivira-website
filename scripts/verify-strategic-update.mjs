@@ -62,7 +62,7 @@ try {
     assert.deepEqual(images, ["detectaid", "connect", "secure", "drivepass", "blind-date", "test-a"].map((name) => "/kosivira-" + name + ".webp"));
     assert.equal(await page.locator("#businesses").getByRole("img", { name: /Autonomous vehicle research car/ }).count(), 1);
     await page.locator("#businesses").scrollIntoViewIfNeeded();
-    await page.screenshot({ path: "review-screenshots/innovation-" + width + ".png", animations: "disabled" });
+    await page.locator("#businesses").screenshot({ path: "review-screenshots/innovation-" + width + ".png", animations: "disabled" });
     assert.equal(await demos.count(), 5);
     for (const link of await demos.all()) {
       const href = await link.getAttribute("href");
@@ -110,6 +110,15 @@ try {
     await page.getByText("Une entreprise mondiale émergente", { exact: true }).waitFor();
     await page.getByRole("button", { name: "Langue" }).click();
     await page.getByRole("button", { name: "English" }).click();
+    if (width === 390) {
+      for (const [choice, buttonName, headline] of [["Deutsch", "Sprache", "Ein aufstrebendes globales Unternehmen"], ["Español", "Idioma", "Una empresa global emergente"], ["Português", "Idioma", "Uma empresa global emergente"]]) {
+        await page.getByRole("button", { name: "Language" }).click();
+        await page.getByRole("button", { name: choice }).click();
+        await page.getByText(headline, { exact: true }).waitFor();
+        await page.getByRole("button", { name: buttonName }).click();
+        await page.getByRole("button", { name: "English" }).click();
+      }
+    }
     await page.getByRole("button", { name: "Simulate Corporate Video" }).click();
     await page.getByRole("button", { name: "Stop Simulation", pressed: true }).waitFor();
 
@@ -160,8 +169,7 @@ try {
     await page.keyboard.press("Escape");
     await page.getByRole("dialog").waitFor({ state: "hidden" });
     await page.getByText("Online subscriptions are currently unavailable.").waitFor();
-    await page.locator("footer").scrollIntoViewIfNeeded();
-    await page.screenshot({ path: "review-screenshots/footer-" + width + ".png", animations: "disabled" });
+    await page.locator("footer").screenshot({ path: "review-screenshots/footer-" + width + ".png", animations: "disabled" });
     assert.deepEqual(errors, []);
     console.log("Passed homepage, responsive width, filters, dialogs, language, simulation, demos and both form contracts at " + width + "px.");
     await page.close();
