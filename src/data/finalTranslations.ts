@@ -1,3 +1,4 @@
+import { localizedSiteCopy } from "@/data/localizedSiteCopy";
 import type { Lang } from "@/types";
 
 const labels: Record<string, [string, string, string, string, string?]> = {
@@ -80,5 +81,7 @@ const labels: Record<string, [string, string, string, string, string?]> = {
 const languageIndex = { fr: 0, de: 1, es: 2, pt: 3, en: 4 } as const;
 
 export function finalTranslation(lang: Lang, key: string) {
-  return labels[key]?.[languageIndex[lang]];
+  if (lang === "en") return labels[key]?.[4];
+  const index = languageIndex[lang];
+  return labels[key]?.[index] ?? (Object.hasOwn(localizedSiteCopy, key) ? localizedSiteCopy[key][index] : undefined);
 }
