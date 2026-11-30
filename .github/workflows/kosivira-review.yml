@@ -2,7 +2,7 @@ name: Verify Kosivira strategic update
 
 on:
   push:
-    branches: [kosivira-strategic-update, kosivira-newsroom-images]
+    branches: [kosivira-strategic-update]
 
 permissions:
   contents: read
@@ -25,11 +25,10 @@ jobs:
           if-no-files-found: error
       - run: npm install --no-save --no-audit --no-fund playwright
       - run: npx playwright install --with-deps chromium
-      - run: node scripts/verify-newsroom-review.mjs
+      - run: node scripts/verify-strategic-update.mjs
       - uses: actions/upload-artifact@v4
         if: success() || failure()
         with:
           name: kosivira-review-screenshots
           path: review-screenshots
           if-no-files-found: ignore
-
