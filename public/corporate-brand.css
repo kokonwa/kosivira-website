@@ -1,0 +1,53 @@
+.kosivira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+  color: #f8fafc;
+  text-decoration: none;
+}
+
+.kosivira-brand img {
+  width: clamp(2rem, 8vw, 3rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.kosivira-brand-wordmark {
+  display: grid;
+  min-width: 0;
+  gap: .12rem;
+  line-height: 1.12;
+}
+
+.kosivira-brand-name {
+  font-size: clamp(1.05rem, 4.25vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: .045em;
+}
+
+.kosivira-brand-company {
+  color: #e4bb6a;
+  font-size: clamp(.56rem, 2.45vw, .76rem);
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.kosivira-brand-tagline {
+  max-width: 16rem;
+  color: #c4cbc7;
+  font-size: clamp(.47rem, 1.8vw, .6rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.kosivira-demo-company-header {
+  padding: .7rem max(1rem, calc((100% - 82rem) / 2));
+  border-bottom: 1px solid #e4bb6a33;
+  background: #061813;
+}

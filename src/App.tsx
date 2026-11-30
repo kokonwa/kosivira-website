@@ -37,10 +37,11 @@ function About() {
             viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55, ease: "easeOut" }}
           >
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-bronze-400">
-              <MapPin className="h-4 w-4" weight="fill" />{" "}{t("About")}{" "}{LEGAL_NAME}
+              <MapPin className="h-4 w-4" weight="fill" />{" "}{t("About our company")}
             </p>
-            <h2 className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold leading-[1.1] text-white">{t("An enterprise built for")}{" "}<span className="text-gradient-gold">{t("generational impact")}</span>
-            </h2>
+            <h2 lang="en" className="mt-3 font-display text-[clamp(1.85rem,4vw,3.25rem)] font-extrabold uppercase leading-[1.05] text-white">{LEGAL_NAME}</h2>
+            <p className="mt-3 font-display text-[clamp(1.25rem,2.3vw,1.75rem)] font-bold leading-snug text-white">{t("An enterprise built for")}{" "}<span className="text-gradient-gold">{t("generational impact")}</span>
+            </p>
             <p className="mt-5 text-sm leading-relaxed text-white/70">
               {LEGAL_NAME}{" "}{t("is an emerging global enterprise founded in Nigeria with a long-term vision to advance engineering, technology, innovation, manufacturing and sustainable industrial development across multiple industries. Our journey begins with digital services, technology development and research. This commercial foundation supports future expansion into engineering, manufacturing, agriculture, healthcare, infrastructure, education, energy and commerce. Through research, entrepreneurship and responsible investment, KOSIVIRA aspires to build businesses that improve everyday life and create economic opportunities.")}</p>
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -98,7 +99,7 @@ function FooterAndContact({ isServicesPage }: { isServicesPage: boolean }) {
           <div>
             <div className="flex items-center gap-2.5">
               <img src={`${import.meta.env.BASE_URL}kosivira-silver-emblem.webp`} alt="" className="h-12 w-12 shrink-0 object-contain" />
-              <span className="font-display text-lg font-bold text-white">{LEGAL_NAME}</span>
+              <span className="font-display text-lg font-bold uppercase text-white">{LEGAL_NAME}</span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/55">{t("Kosivira Golden Horizon Limited is an emerging global enterprise advancing engineering, technology, innovation and sustainable industrial development across Africa and beyond.")}</p>
             <p className="mt-3 text-sm font-semibold text-bronze-300">{t("Building the Golden Horizon of Industry.")}</p>

@@ -97,16 +97,17 @@ function Navbar({ isServicesPage }: { isServicesPage: boolean }) {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5">
-        <a href={destination("home")} onClick={() => setMenu(false)} className="group flex min-w-0 items-center gap-2.5">
-          <img src={`${import.meta.env.BASE_URL}kosivira-silver-emblem.webp`} alt="" className="h-12 w-12 shrink-0 object-contain" />
-          <span className="min-w-0 font-display text-[15px] font-bold leading-tight tracking-tight text-white">
-            <span className="block truncate">KOSIVIRA</span>
-            <span className="block text-[9px] font-semibold uppercase tracking-[0.14em] text-white/55">{t("brandSubtitle")}</span>
+      <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-5">
+        <a href={destination("home")} onClick={() => setMenu(false)} className="kosivira-brand font-display">
+          <img src={`${import.meta.env.BASE_URL}kosivira-silver-emblem.webp`} alt="" width="48" height="48" />
+          <span className="kosivira-brand-wordmark">
+            <span className="kosivira-brand-name" lang="en">KOSIVIRA</span>
+            <span className="kosivira-brand-company" lang="en">GOLDEN HORIZON LIMITED</span>
+            <span className="kosivira-brand-tagline">{t("brandSubtitle")}</span>
           </span>
         </a>
 
-        <nav className="hidden items-center xl:flex [&:lang(en)]:whitespace-nowrap">
+        <nav className="hidden items-center min-[1440px]:flex [&:lang(en)]:whitespace-nowrap">
           {NAV.map((n) => (
             n.id === "businesses" ? <details key={n.id} className="group relative">
               <summary className="cursor-pointer list-none rounded-full px-2.5 py-2 text-[13px] font-medium text-white/80 hover:bg-forest-800">{t(n.key)} <span aria-hidden="true">⌄</span></summary>
@@ -124,7 +125,7 @@ function Navbar({ isServicesPage }: { isServicesPage: boolean }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <LanguageSwitcher />
           <a href={destination("partner")} onClick={() => setMenu(false)}
             className="hidden shrink-0 whitespace-nowrap rounded-full bg-gradient-to-r from-bronze-400 to-bronze-600 px-4 py-2 text-[13px] font-bold text-forest-950 shadow-lg shadow-bronze-600/20 transition hover:brightness-110 sm:block"
@@ -134,7 +135,7 @@ function Navbar({ isServicesPage }: { isServicesPage: boolean }) {
           <button
             onClick={() => setMenu((m) => !m)}
             aria-label={t("menu")} aria-expanded={menu}
-            className="grid h-9 w-9 place-items-center rounded-md border border-bronze-600/30 bg-forest-900/60 text-bronze-300 xl:hidden"
+            className="grid h-9 w-9 place-items-center rounded-md border border-bronze-600/30 bg-forest-900/60 text-bronze-300 min-[1440px]:hidden"
           >
             {menu ? <X className="h-5 w-5" /> : <List className="h-5 w-5" />}
           </button>
@@ -148,7 +149,7 @@ function Navbar({ isServicesPage }: { isServicesPage: boolean }) {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-bronze-600/20 bg-forest-950/97 xl:hidden"
+            className="max-h-[calc(100svh-5.5rem)] overflow-y-auto border-t border-bronze-600/20 bg-forest-950/97 min-[1440px]:hidden"
           >
             <div className="mx-auto grid max-w-7xl gap-1 px-5 py-4">
               {NAV.map((n) => (
