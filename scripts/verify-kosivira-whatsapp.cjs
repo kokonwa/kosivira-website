@@ -12,6 +12,7 @@ const labels = { en: "Chat with us", fr: "Discutez avec nous", de: "Chatten Sie 
     for (const width of [390, 768, 1440]) {
       const context = await browser.newContext({ viewport: { width, height: 850 }, reducedMotion: "reduce" });
       const page = await context.newPage();
+      page.setDefaultTimeout(12000);
       for (const [lang, label] of Object.entries(labels)) {
         for (const path of pages) {
           await page.goto(origin + path, { waitUntil: "domcontentloaded" });
@@ -53,6 +54,7 @@ const labels = { en: "Chat with us", fr: "Discutez avec nous", de: "Chatten Sie 
               await context.unroute("https://wa.me/**");
             }
             await page.evaluate(() => {
+              document.activeElement.blur();
               const button = document.createElement("button");
               button.id = "qa-under-chat";
               button.style.cssText = "position:fixed;bottom:16px;right:16px;width:56px;height:56px;z-index:10";
@@ -71,4 +73,5 @@ const labels = { en: "Chat with us", fr: "Discutez avec nous", de: "Chatten Sie 
     await browser.close();
   }
 })().catch((error) => { console.error(error); process.exitCode = 1; });
+
 
