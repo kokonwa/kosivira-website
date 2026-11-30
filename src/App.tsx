@@ -3,7 +3,7 @@ import { Toaster } from "sonner";
 import { motion, MotionConfig } from "framer-motion";
 import {
   EnvelopeSimple, MapPin,
-  Phone, ShieldCheck, Target, WhatsappLogo,
+  Phone, ShieldCheck, Target,
 } from "@phosphor-icons/react";
 import Header from "@/components/Header";
 import BusinessHub from "@/components/BusinessHub";
@@ -124,7 +124,7 @@ function FooterAndContact({ isServicesPage }: { isServicesPage: boolean }) {
               </a>
               {WHATSAPP_LINK && (
                 <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer" className="flex items-start gap-3 transition hover:text-bronze-300">
-                  <WhatsappLogo className="mt-0.5 h-5 w-5 shrink-0 text-bronze-400" weight="fill" /> WhatsApp
+                  <img src={`${import.meta.env.BASE_URL}whatsapp-logo.svg`} alt="" width="20" height="20" className="mt-0.5 shrink-0" /> {t("Chat on WhatsApp")}
                 </a>
               )}
               <a href={isServicesPage ? "#enquiry" : DIGITAL_SERVICES_URL + "#enquiry"} className="text-bronze-300 underline">{t("Send a business enquiry")}</a>

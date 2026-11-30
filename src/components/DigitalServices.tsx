@@ -2,7 +2,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { Browser, Wrench, Code, Cloud, Sparkle } from "@phosphor-icons/react";
 import ServicesPortfolio from "@/components/ServicesPortfolio";
 import { useT } from "@/data/kosiviraContent";
-import { CONTACT_EMAIL, CONTACT_PHONES } from "@/data/kosiviraData";
+import { CONTACT_EMAIL, CONTACT_PHONES, WHATSAPP_LINK } from "@/data/kosiviraData";
 import { sendEnquiry } from "@/lib/enquiry";
 import { clearEnquiryValidation, localizeEnquiryValidation } from "@/lib/enquiry-validation";
 
@@ -52,6 +52,10 @@ export default function DigitalServices() {
       <div className="mt-6 flex flex-wrap gap-3">
         {requests.slice(0, 3).map((request) => <a key={request} href="#enquiry" onClick={() => setType(request)} className="rounded-full border border-bronze-500/50 px-4 py-2 font-semibold text-bronze-300 hover:bg-bronze-500/15">{t(request)}</a>)}
         <a href={"mailto:" + CONTACT_EMAIL} className="rounded-full border border-white/20 px-4 py-2 text-white/80">{t("Contact the company")}</a>
+        <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 px-4 py-2 text-emerald-300 hover:bg-emerald-500/10">
+          <img src={`${import.meta.env.BASE_URL}whatsapp-logo.svg`} alt="" width="18" height="18" />
+          {t("Chat on WhatsApp")}
+        </a>
       </div>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((service) => (

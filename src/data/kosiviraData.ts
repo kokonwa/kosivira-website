@@ -9,7 +9,7 @@ export const CONTACT_PHONES = [
   { label: "+234 903 671 6230", href: "tel:+2349036716230" },
   { label: "+234 708 303 9437", href: "tel:+2347083039437" },
 ];
-export const WHATSAPP_LINK = "";
+export const WHATSAPP_LINK = "https://wa.me/2347048156422?text=Hello%20KOSIVIRA%2C%20I%20would%20like%20to%20enquire%20about%20your%20services";
 export const HEADQUARTERS = "Lagos, Nigeria";
 export const FOUNDER_PORTRAIT = `${import.meta.env.BASE_URL}favour-leadership.jpg`;
 

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowRight, CaretDown, Globe, List, MapPin, Play, Pause, WhatsappLogo, X,
+  ArrowRight, CaretDown, Globe, List, MapPin, Play, Pause, X,
 } from "@phosphor-icons/react";
 import { useT, LANGS } from "@/data/kosiviraContent";
 import {
-  BUSINESS_AREAS, HEADQUARTERS, HERO_IMAGE, WHATSAPP_LINK,
+  BUSINESS_AREAS, HEADQUARTERS, HERO_IMAGE,
 } from "@/data/kosiviraData";
 import { DIGITAL_SERVICES_URL } from "@/data/strategy";
 
@@ -271,15 +271,6 @@ function Hero() {
             {video ? t("stopSimulation") : t("startSimulation")}
           </button>
           <p className="text-xs text-white/70">{t("illustration")}</p>
-          {WHATSAPP_LINK && (
-            <a
-              href={WHATSAPP_LINK}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
-            >
-              <WhatsappLogo className="h-4 w-4" weight="fill" />{" "}{t("WhatsApp Us")}</a>
-          )}
         </div>
 
         <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-bronze-300">

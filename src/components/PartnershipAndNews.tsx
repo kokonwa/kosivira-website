@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight, EnvelopeSimple, HandHeart, Handshake,
-  MapPin, Megaphone, Phone, WhatsappLogo, X,
+  MapPin, Megaphone, Phone, X,
 } from "@phosphor-icons/react";
 import {
   BUSINESS_AREAS, CONTACT_EMAIL, CONTACT_PHONES, HEADQUARTERS, PARTNERSHIP_TYPES,
@@ -130,7 +130,7 @@ function PartnershipForm({ prefill }: { prefill: string }) {
               ))}
               <ContactCard label={t("Email")} value={CONTACT_EMAIL} href={`mailto:${CONTACT_EMAIL}`} icon={<EnvelopeSimple weight="fill" />} />
               {WHATSAPP_LINK && (
-                <ContactCard label="WhatsApp" value={t("Chat on WhatsApp")} href={WHATSAPP_LINK} icon={<WhatsappLogo weight="fill" />} external />
+                <ContactCard label="WhatsApp" value={t("Chat on WhatsApp")} href={WHATSAPP_LINK} icon={<img src={`${import.meta.env.BASE_URL}whatsapp-logo.svg`} alt="" width="20" height="20" />} external />
               )}
               <ContactCard label={t("Founded in")} value={t(HEADQUARTERS)} icon={<MapPin weight="fill" />} />
               <div className="flex flex-wrap gap-2 pt-2" aria-label={t("Social media")}>

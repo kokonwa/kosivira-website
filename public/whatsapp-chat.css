@@ -1,0 +1,54 @@
+.kosivira-whatsapp-chat {
+  position: fixed;
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 35;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border: 1px solid #25d366;
+  border-radius: 50%;
+  background: #06251a;
+  box-shadow: 0 4px 18px #0008;
+  text-decoration: none;
+}
+
+.kosivira-whatsapp-chat:is(:hover, :focus-visible) {
+  background: #103e2b;
+}
+
+.kosivira-whatsapp-chat:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.kosivira-whatsapp-chat.kosivira-whatsapp-yield,
+body:has(form :focus, dialog[open], [role="dialog"][aria-modal="true"]) > .kosivira-whatsapp-chat:not(:focus) {
+  visibility: hidden;
+}
+
+.kosivira-whatsapp-tooltip {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #06251a;
+  color: white;
+  font: 600 0.875rem/1.4 system-ui, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .kosivira-whatsapp-chat:hover > .kosivira-whatsapp-tooltip {
+    visibility: visible;
+  }
+}
+
+.kosivira-whatsapp-chat:focus-visible > .kosivira-whatsapp-tooltip {
+  visibility: visible;
+}
