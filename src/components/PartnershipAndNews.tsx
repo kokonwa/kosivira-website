@@ -171,7 +171,7 @@ function PartnershipForm({ prefill }: { prefill: string }) {
             </div>
             <div className="mt-4">
               <Field label="Message *">
-                <textarea className={`${inputCls} min-h-28 resize-y`} name="message" required value={data.message} onChange={set("message")} placeholder="Describe your proposal, investment range or collaboration…" />
+                <textarea className={`${inputCls} min-h-28 resize-y`} name="message" required value={data.message} onChange={set("message")} placeholder="Describe your proposal or collaboration…" />
               </Field>
             </div>
             <button

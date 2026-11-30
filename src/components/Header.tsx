@@ -198,6 +198,7 @@ function Hero() {
         <img
           src={HERO_IMAGE}
           alt="Illustration of a future industrial landscape"
+          fetchPriority="high"
           className="h-full w-full object-cover"
         />
       </motion.div>

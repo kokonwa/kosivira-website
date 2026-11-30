@@ -131,7 +131,7 @@ try {
     await partnership.getByLabel(/message/i).fill("Preview partnership integration verification");
     await partnership.getByRole("button", { name: /submit partnership/i }).click();
     await page.waitForFunction(() => document.querySelector("#partner form")?.textContent?.match(/thank you|submitted|successfully|has been sent/i));
-    assert.equal(payloads.at(-1).type, "Grants");
+    assert.equal(payloads.at(-1).partnership_type, "Grants");
 
     const newsroom = page.locator("#news");
     await newsroom.getByRole("button", { name: "Energy", exact: true }).click();
