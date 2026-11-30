@@ -1,0 +1,31 @@
+name: Verify corporate identity update
+on:
+  push:
+    branches: [kosivira-corporate-identity-qa]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npm run build -- --base=/
+      - run: npm install --no-save --no-audit --no-fund playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4173 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:4173/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/verify-kosivira-corporate-identity.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: corporate-identity-screenshots
+          path: brand-review
