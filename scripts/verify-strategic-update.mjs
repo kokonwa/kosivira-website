@@ -79,7 +79,7 @@ try {
     await page.getByLabel("Vehicle colour").fill("Gold");
     await page.getByRole("button", { name: "Continue to documents" }).click();
     await page.locator("#document-file").setInputFiles({ name: "fictional.pdf", mimeType: "application/pdf", buffer: Buffer.from("Fictional demo document") });
-    await page.getByRole("button", { name: "Add document", exact: true }).click();
+    await page.locator("#add-document").click();
     await page.getByRole("button", { name: "Review and save profile" }).click();
     await page.getByRole("button", { name: "Save demo profile and generate QR" }).click();
     await page.getByRole("heading", { name: "Your fictional DrivePass QR view" }).waitFor();
