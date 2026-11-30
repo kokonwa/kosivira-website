@@ -1,6 +1,6 @@
 import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { sendEnquiry } from "@/lib/enquiry";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight, EnvelopeSimple, HandHeart, Handshake,
@@ -77,6 +77,7 @@ function ContactCard({ label, value, href, icon, external, children }: {
 function PartnershipForm({ prefill }: { prefill: string }) {
   const { t } = useT();
   const [data, setData] = useState<InquiryFormData>(EMPTY);
+  const sending = useRef(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   useEffect(() => {
@@ -88,11 +89,12 @@ function PartnershipForm({ prefill }: { prefill: string }) {
 
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (status === "sending") return;
+    if (sending.current) return;
 
     const fields = new FormData(event.currentTarget);
     if (fields.get("_honey")) return;
 
+    sending.current = true;
     setStatus("sending");
     try {
       if (!(await sendEnquiry(fields))) {
@@ -103,6 +105,8 @@ function PartnershipForm({ prefill }: { prefill: string }) {
       setStatus("sent");
     } catch {
       setStatus("error");
+    } finally {
+      sending.current = false;
     }
   };
 
@@ -128,7 +132,7 @@ function PartnershipForm({ prefill }: { prefill: string }) {
               {CONTACT_PHONES.map((phone) => (
                 <ContactCard key={phone.href} label="Phone" value={phone.label} href={phone.href} icon={<Phone weight="fill" />} />
               ))}
-              <ContactCard label="Email" value={CONTACT_EMAIL} href={`mailto:${CONTACT_EMAIL}`} icon={<EnvelopeSimple weight="fill" />} />
+              <ContactCard label={t("Email")} value={CONTACT_EMAIL} href={`mailto:${CONTACT_EMAIL}`} icon={<EnvelopeSimple weight="fill" />} />
               {WHATSAPP_LINK && (
                 <ContactCard label="WhatsApp" value="Chat on WhatsApp" href={WHATSAPP_LINK} icon={<WhatsappLogo weight="fill" />} external />
               )}
@@ -152,17 +156,17 @@ function PartnershipForm({ prefill }: { prefill: string }) {
             <input type="hidden" name="_captcha" value="false" />
             <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field label="Full Name *"><input className={inputCls} name="name" autoComplete="name" required value={data.name} onChange={set("name")} placeholder="Jane Doe" /></Field>
-              <Field label="Email *"><input className={inputCls} name="email" type="email" autoComplete="email" required value={data.email} onChange={set("email")} placeholder="jane@company.com" /></Field>
-              <Field label="Company"><input className={inputCls} name="company" autoComplete="organization" value={data.company} onChange={set("company")} placeholder="Company / Fund" /></Field>
-              <Field label="Country"><input className={inputCls} name="country" autoComplete="country-name" value={data.country} onChange={set("country")} placeholder="Nigeria" /></Field>
-              <Field label="Sector">
+              <Field label={t("Full name") + " *"}><input className={inputCls} name="name" autoComplete="name" required value={data.name} onChange={set("name")} placeholder="Jane Doe" /></Field>
+              <Field label={t("Email") + " *"}><input className={inputCls} name="email" type="email" autoComplete="email" required value={data.email} onChange={set("email")} placeholder="jane@company.com" /></Field>
+              <Field label={t("Company")}><input className={inputCls} name="company" autoComplete="organization" value={data.company} onChange={set("company")} placeholder="Company / Fund" /></Field>
+              <Field label={t("Country")}><input className={inputCls} name="country" autoComplete="country-name" value={data.country} onChange={set("country")} placeholder="Nigeria" /></Field>
+              <Field label={t("Sector")}>
                 <select className={inputCls} name="sector" value={data.sector} onChange={set("sector")}>
                   <option value="">Select sector…</option>
                   {BUSINESS_AREAS.map((b) => (<option key={b.id} value={b.title}>{b.title}</option>))}
                 </select>
               </Field>
-              <Field label="Partnership Type">
+              <Field label={t("Partnership Type")}>
                 <select className={inputCls} name="partnership_type" value={data.type} onChange={set("type")}>
                   <option value="">Select type…</option>
                   {PARTNERSHIP_TYPES.map((p) => (<option key={p} value={p}>{p}</option>))}
@@ -170,7 +174,7 @@ function PartnershipForm({ prefill }: { prefill: string }) {
               </Field>
             </div>
             <div className="mt-4">
-              <Field label="Message *">
+              <Field label={t("Message") + " *"}>
                 <textarea className={`${inputCls} min-h-28 resize-y`} name="message" required value={data.message} onChange={set("message")} placeholder="Describe your proposal or collaboration…" />
               </Field>
             </div>
@@ -182,7 +186,7 @@ function PartnershipForm({ prefill }: { prefill: string }) {
               {status === "sending" ? "Sending…" : "Submit Partnership Inquiry"} <ArrowRight className="h-4 w-4" weight="bold" />
             </button>
             <div role="status" className="mt-3 text-sm" aria-live="polite">
-              {status === "sent" && <p className="text-emerald-300">Thank you. Your inquiry was submitted.</p>}
+              {status === "sent" && <p className="text-emerald-300" role="status">{t("Your enquiry was submitted.")}</p>}
               {status === "error" && (
                 <p className="text-rose-300">
                   We couldn’t confirm your submission. Please try again or email{" "}
@@ -226,7 +230,7 @@ function SocialImpact() {
           </Reveal>
           <Reveal delay={0.1}>
             <div className="relative h-full min-h-64 overflow-hidden rounded-3xl border border-white/10">
-              <HandHeart weight="duotone" aria-hidden="true" className="absolute inset-0 m-auto h-40 w-40 text-bronze-400/30" />
+              <img src={impact.image} alt="Illustrative school supplies for child welfare" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 to-transparent" />
               <div className="absolute bottom-5 left-5 rounded-2xl bg-forest-950/70 p-4 backdrop-blur">
                 <div className="font-display text-lg font-bold text-white">Education · Health · Safeguarding</div>
@@ -289,7 +293,7 @@ function NewsHub() {
               <Megaphone className="h-4 w-4" weight="fill" /> {t("news")}
             </p>
             <h2 className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold text-white">
-              Corporate <span className="text-gradient-gold">Newsroom</span>
+              <span className="text-gradient-gold">{t("Corporate Newsroom")}</span>
             </h2>
           </Reveal>
         </div>

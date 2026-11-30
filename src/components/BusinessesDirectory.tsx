@@ -62,7 +62,9 @@ function SectorModal({ area, onClose, onPropose }: { area: BusinessArea; onClose
         <div className="p-6">
           <h3 id="industry-dialog-title" className="font-display text-2xl font-bold text-white">{area.title}</h3>
           <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-bronze-400">{area.category}</p>
+          {area.ventures && <ul className="mt-4 flex flex-wrap gap-2">{area.ventures.map((venture) => <li key={venture.name} className="rounded-full border border-bronze-500/40 px-3 py-1 text-xs font-semibold text-bronze-300">{venture.name} · Future venture</li>)}</ul>}
           <p className="mt-4 text-sm leading-relaxed text-white/75">{area.detail}</p>
+          {area.ventures?.map((venture) => venture.image && <figure key={venture.name} className="mt-4 max-w-xs overflow-hidden rounded-xl border border-white/10"><img src={venture.image} alt="Illustration of automotive brake parts and alternators" width={380} height={337} loading="lazy" className="aspect-video w-full object-cover" /><figcaption className="p-2 text-xs text-white/65">{venture.name} · {t("conceptArtwork")}</figcaption></figure>)}
           {area.image && <p className="mt-2 text-xs text-white/60">Illustration of this strategic area.</p>}
 
           <div className="mt-5 rounded-xl border border-bronze-600/20 bg-forest-800/40 p-4">
@@ -118,7 +120,7 @@ export default function BusinessesDirectory({ onPropose }: { onPropose: (s: stri
               Industries <span className="text-gradient-gold">We Aspire to Build</span>
             </h2>
             <p className="mt-3 max-w-2xl text-sm text-white/60">
-              Explore our future ventures and their development stages.
+              Explore our future ventures and their development stages. Industry images are illustrative.
             </p>
           </div>
           <p role="status" className="text-sm font-semibold text-white/65">{filtered.length} of {BUSINESS_AREAS.length} sectors</p>
@@ -153,7 +155,7 @@ export default function BusinessesDirectory({ onPropose }: { onPropose: (s: stri
                 stage === s ? "bg-white/15 text-white" : "text-white/45 hover:text-white/80"
               }`}
             >
-              {s === "All" ? t("all") : s}
+              {s === "All" ? t("all") : t(s)}
             </button>
           ))}
         </div>
@@ -184,6 +186,7 @@ export default function BusinessesDirectory({ onPropose }: { onPropose: (s: stri
                   <h3 className="font-display text-[15px] font-bold leading-snug text-white group-hover:text-bronze-300">
                     {a.title}
                   </h3>
+                  {a.ventures && <ul aria-label="Proposed ventures" className="mt-2 flex flex-wrap gap-1.5">{a.ventures.map((venture) => <li key={venture.name} className="rounded-full border border-bronze-500/35 px-2 py-1 text-[11px] font-semibold text-bronze-300">{venture.name}</li>)}</ul>}
                   <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-white/55">{a.summary}</p>
                   <div className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-bronze-400/80">
                     {a.category}

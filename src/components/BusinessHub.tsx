@@ -12,12 +12,12 @@ function currentCategory(): BusinessCategory {
 }
 
 const projects = [
-  { name: "Kosivira DetectAid", stage: "Digital Demonstration", file: "detectaid.html", detail: "Assistive wearable navigation research exploring a wristwatch-style device and companion audio device. The test bench illustrates proposed environmental awareness features." },
-  { name: "Kosivira Connect", stage: "Digital Demonstration", file: "kosivira-connect.html", detail: "A proposed device registration and ownership platform with QR and serial-number registration, records and post-purchase support." },
-  { name: "Kosivira Secure", stage: "Digital Demonstration", file: "kosivira-connect.html", detail: "Connect's proposed security capability covers ownership verification, recovery, location and authorized locking or unlocking. Remote management depends on supported hardware, operating-system permissions, manufacturer integrations and partnerships." },
-  { name: "Kosivira DrivePass", stage: "Digital Demonstration", file: "kosivira-drivepass.html", detail: "A vehicle records and ownership-support concept. The demo illustrates a document workflow using fictional data." },
-  { name: "Blind Date", stage: "Digital Demonstration", url: "https://blind-date.f-ezeonyebuchi5864.workers.dev/", detail: "A social connection platform exploring avatar-based interactions and optional identity reveal, so meaningful connections can begin before physical appearance." },
-  { name: "Test A", stage: "Research & Exploration", detail: "A future engineering research initiative exploring automotive engineering, intelligent mobility and autonomous systems." },
+  { name: "Kosivira DetectAid", image: "kosivira-detectaid.webp", alt: "Assistive wristwatch and companion earbud with obstacle and navigation cues", stage: "Digital Demonstration", file: "detectaid.html", detail: "Assistive wearable navigation research exploring a wristwatch-style device and companion audio device. The existing digital test bench illustrates proposed obstacle detection, environmental awareness and navigation assistance. The physical wearable is a concept." },
+  { name: "Kosivira Connect", image: "kosivira-connect.webp", alt: "Device registration dashboard and phone showing QR activation", stage: "Digital Demonstration", file: "kosivira-connect.html", detail: "A proposed device registration and ownership platform with QR and serial-number registration, records and post-purchase support." },
+  { name: "Kosivira Secure", image: "kosivira-secure.webp", alt: "Device security controls for pairing, verification and recovery on a phone", stage: "Digital Demonstration", file: "kosivira-connect.html", detail: "Connect's proposed security capability covers ownership verification, recovery, location and authorized locking or unlocking. Remote management depends on supported hardware, operating-system permissions, manufacturer integrations and partnerships." },
+  { name: "Kosivira DrivePass", image: "kosivira-drivepass.webp", alt: "Vehicle ownership dashboard and registration records on a laptop", stage: "Digital Demonstration", file: "kosivira-drivepass.html", detail: "A concept for vehicle registration records, ownership verification and document management. The existing digital demonstration uses fictional data." },
+  { name: "Blind Date", image: "kosivira-blind-date.webp", alt: "Avatar-based profile discovery and social connection screens", stage: "Digital Demonstration", url: "https://blind-date.f-ezeonyebuchi5864.workers.dev/", detail: "An avatar-based social platform for friendship, dating and meaningful relationships across borders. Shared interests and optional identity reveal let connections begin before appearance." },
+  { name: "Test A", image: "kosivira-test-a.webp", alt: "Autonomous vehicle research car with environmental sensors", stage: "Research & Exploration", detail: "A future engineering research initiative exploring automotive engineering, intelligent mobility and autonomous systems." },
 ];
 
 export default function BusinessHub({ onPropose }: { onPropose: (sector: string) => void }) {
@@ -64,11 +64,17 @@ export default function BusinessHub({ onPropose }: { onPropose: (sector: string)
             <p className="mt-3 text-white/70">KOSIVIRA explores emerging technologies and engineering opportunities to develop practical solutions that address real-world challenges and improve everyday life.</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {projects.map((project) => (
-                <article key={project.name} className="rounded-2xl border border-white/10 bg-forest-900/60 p-5">
-                  <p className="text-xs font-semibold text-bronze-300">{project.stage}</p>
+                <article key={project.name} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-forest-900/60 transition hover:border-bronze-500/40">
+                  <div className="overflow-hidden bg-forest-950">
+                    <img src={import.meta.env.BASE_URL + project.image} alt={project.alt} width={380} height={356} loading="lazy" decoding="async" className="aspect-[380/356] w-full object-contain motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.025]" />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                  <p className="mb-2 text-xs text-white/65">{t("conceptArtwork")}</p>
+                  <p className="text-xs font-semibold text-bronze-300">{t(project.stage)}</p>
                   <h4 className="mt-2 font-display text-xl font-bold">{project.name}</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-white/70">{project.detail}</p>
-                  {(project.url || project.file) && <a className="mt-4 inline-block text-sm font-semibold text-bronze-300 underline" href={project.url ?? import.meta.env.BASE_URL + project.file}>Open {project.name} demo</a>}
+                  <p className="mt-2 text-sm leading-relaxed pb-4 text-white/70">{t(project.detail)}</p>
+                  {(project.url || project.file) && <a className="mt-auto self-start rounded-full border border-bronze-500/60 px-4 py-2 text-sm font-bold text-bronze-300 hover:bg-bronze-500/15" aria-label={"Open " + project.name + " demo"} href={project.url ?? import.meta.env.BASE_URL + project.file}>{t("exploreDemo")}</a>}
+                  </div>
                 </article>
               ))}
             </div>

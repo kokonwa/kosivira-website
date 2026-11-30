@@ -30,10 +30,20 @@ try {
     assert(await heroImage.evaluate(async (image) => { await image.decode(); return image.naturalWidth > 0; }), "The preserved hero image must load");
     await page.screenshot({ path: "review-screenshots/home-" + width + ".png", animations: "disabled" });
     const navbar = page.locator("header");
-    if (width < 1280) await navbar.getByRole("button", { name: "Menu" }).click();
+    const logos = page.locator("header img[src$=\"kosivira-silver-emblem.webp\"], footer img[src$=\"kosivira-silver-emblem.webp\"]");
+    assert.equal(await logos.count(), 2);
+    for (const logo of await logos.all()) assert(await logo.evaluate(async (image) => { await image.decode(); return image.naturalWidth > 0; }));
+    assert.equal(await page.locator('link[rel="icon"]').getAttribute("href"), "/favicon.ico");
+    assert.equal((await page.request.get(origin + "/favicon.ico")).status(), 200);
+    assert.match(await page.locator('meta[property="og:image"]').getAttribute("content"), /kosivira-social-card\.webp$/);
+    if (width < 1280) {
+      await navbar.getByRole("button", { name: "Menu" }).click();
+      await page.screenshot({ path: "review-screenshots/mobile-navigation-" + width + ".png", animations: "disabled" });
+    }
     await navbar.locator("summary:visible").filter({ hasText: "Our Businesses" }).click();
     await navbar.getByRole("link", { name: "Industries" }).click();
     await page.getByText("23 of 23 sectors").waitFor();
+    for (const venture of ["Kosivira AutoParts", "Kosivira Automotive", "Kosivira Fashion", "Kosivira Retail", "Kosivira School", "Kosivira Epoxy", "Kosivira Water"]) await page.locator("#businesses").getByText(venture, { exact: true }).waitFor();
     await page.getByRole("button", { name: "Pre-launch Planning", exact: true }).click();
     await page.getByText("1 of 23 sectors").waitFor();
     const details = page.getByRole("button", { name: /View Details.*Kosivira Water/i });
@@ -47,6 +57,12 @@ try {
     await page.goto(origin + "/#innovation");
     const demos = page.locator("#businesses").getByRole("link", { name: /^Open .* demo$/ });
     await demos.first().waitFor();
+    const projectImages = page.locator("#businesses img[alt]");
+    const images = await projectImages.evaluateAll(async (elements) => Promise.all(elements.filter((image) => image.getAttribute("alt")).map(async (image) => { image.loading = "eager"; await image.decode(); return image.getAttribute("src"); })));
+    assert.deepEqual(images, ["detectaid", "connect", "secure", "drivepass", "blind-date", "test-a"].map((name) => "/kosivira-" + name + ".webp"));
+    assert.equal(await page.locator("#businesses").getByRole("img", { name: /Autonomous vehicle research car/ }).count(), 1);
+    await page.locator("#businesses").scrollIntoViewIfNeeded();
+    await page.screenshot({ path: "review-screenshots/innovation-" + width + ".png", animations: "disabled" });
     assert.equal(await demos.count(), 5);
     for (const link of await demos.all()) {
       const href = await link.getAttribute("href");
@@ -108,6 +124,8 @@ try {
     await page.getByRole("heading", { name: "Kosivira Digital Services", exact: true }).waitFor();
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Service page must fit the viewport");
     await page.screenshot({ path: "review-screenshots/services-" + width + ".png", animations: "disabled" });
+    await page.getByText("Can you improve an existing website?", { exact: true }).click();
+    await page.getByText(/Include your site link/).waitFor();
     await page.getByRole("link", { name: "Book a consultation" }).click();
     assert.equal(await page.getByLabel("Enquiry type").inputValue(), "Book a consultation");
     await page.getByLabel("Full name").fill("Preview check");
@@ -142,6 +160,8 @@ try {
     await page.keyboard.press("Escape");
     await page.getByRole("dialog").waitFor({ state: "hidden" });
     await page.getByText("Online subscriptions are currently unavailable.").waitFor();
+    await page.locator("footer").scrollIntoViewIfNeeded();
+    await page.screenshot({ path: "review-screenshots/footer-" + width + ".png", animations: "disabled" });
     assert.deepEqual(errors, []);
     console.log("Passed homepage, responsive width, filters, dialogs, language, simulation, demos and both form contracts at " + width + "px.");
     await page.close();

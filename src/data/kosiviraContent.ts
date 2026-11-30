@@ -2,7 +2,7 @@ import { createContext, useContext, createElement } from "react";
 import {
   Airplane, Armchair, Baby, Bed, Buildings, Car, Cloud, Coins, Cpu, Drop,
   FacebookLogo, Globe, GraduationCap, House, InstagramLogo, LinkedinLogo,
-  Nut, PaintBucket, Pill, Recycle, ShieldCheck, Target, Lightbulb, Handshake, Sun, TShirt, TiktokLogo, Truck, YoutubeLogo,
+  Nut, PaintBucket, Pill, Recycle, ShieldCheck, Target, Lightbulb, Handshake, Sun, TShirt, XLogo, Truck, YoutubeLogo,
 } from "@phosphor-icons/react";
 import type { FutureProduct, Lang, Leader, NewsArticle, TimelineEvent } from "@/types";
 import { FOUNDER_PORTRAIT, IMG } from "@/data/kosiviraData";
@@ -11,7 +11,7 @@ import { FOUNDER_PORTRAIT, IMG } from "@/data/kosiviraData";
 export const ICON_MAP: Record<string, React.ComponentType<{ className?: string; weight?: "thin" | "light" | "regular" | "bold" | "fill" | "duotone" }>> = {
   Drop, Buildings, PaintBucket, Car, Sun, Truck, Armchair, Nut, Bed, Airplane,
   ShieldCheck, Target, Lightbulb, Handshake, Baby, Globe, Pill, TShirt, House, Recycle, Coins, Cloud, Cpu, GraduationCap,
-  LinkedinLogo, InstagramLogo, TiktokLogo, FacebookLogo, YoutubeLogo,
+  LinkedinLogo, InstagramLogo, XLogo, FacebookLogo, YoutubeLogo,
 };
 
 export function SectorIcon({ name, className, weight }: { name: string; className?: string; weight?: "regular" | "fill" | "bold" }) {

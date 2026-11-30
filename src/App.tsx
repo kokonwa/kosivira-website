@@ -8,13 +8,14 @@ import {
 import Header from "@/components/Header";
 import BusinessHub from "@/components/BusinessHub";
 import DigitalServices from "@/components/DigitalServices";
+import { finalTranslation } from "@/data/finalTranslations";
 import { DIGITAL_SERVICES_URL } from "@/data/strategy";
 import FutureProductsAndLeadership from "@/components/FutureProductsAndLeadership";
 import PartnershipAndNews from "@/components/PartnershipAndNews";
 import {
   LEGAL_NAME, CONTACT_EMAIL, CONTACT_PHONES, HEADQUARTERS, WHATSAPP_LINK,
 } from "@/data/kosiviraData";
-import { LanguageContext, TRANSLATIONS, SectorIcon } from "@/data/kosiviraContent";
+import { LanguageContext, TRANSLATIONS, SectorIcon, useT } from "@/data/kosiviraContent";
 import { SOCIALS } from "@/data/kosiviraData";
 import type { Lang } from "@/types";
 
@@ -86,10 +87,12 @@ function About() {
 }
 
 function Newsletter() {
-  return <p className="text-sm text-white/65">Online subscriptions are currently unavailable.</p>;
+  const { t } = useT();
+  return <p className="text-sm text-white/65">{t("Online subscriptions are currently unavailable.")}</p>;
 }
 
 function FooterAndContact({ isServicesPage }: { isServicesPage: boolean }) {
+  const { t } = useT();
   const groups = [
     { title: "Explore", links: [["About Us", "#about"], ["Our Businesses", "#businesses"], ["Digital Services", DIGITAL_SERVICES_URL], ["Innovation & Research", "#innovation"], ["Our Industries", "#industries"], ["Future Products", "#products"]] },
     { title: "Corporate", links: [["Leadership", "#leadership"], ["Corporate Origins & Global Vision", "#operations"], ["Partner With Us", "#partner"], ["Social Impact", "#impact"], ["Corporate Newsroom", "#news"], ["Contact", "#contact"]] },
@@ -101,28 +104,29 @@ function FooterAndContact({ isServicesPage }: { isServicesPage: boolean }) {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_1fr_1.2fr]">
           <div>
             <div className="flex items-center gap-2.5">
-              <img src={`${import.meta.env.BASE_URL}kosivira-mark.svg`} alt="" className="h-10 w-10 shrink-0 rounded-md" />
+              <img src={`${import.meta.env.BASE_URL}kosivira-silver-emblem.webp`} alt="" className="h-12 w-12 shrink-0 rounded-md bg-white object-contain" />
               <span className="font-display text-lg font-bold text-white">{LEGAL_NAME}</span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/55">
               Kosivira Golden Horizon Limited is an emerging global enterprise advancing engineering, technology, innovation and sustainable industrial development across Africa and beyond.
             </p>
             <p className="mt-3 text-sm font-semibold text-bronze-300">Building the Golden Horizon of Industry.</p>
+            <p className="mt-1 text-sm text-white/70">Born in Africa. Built for the World.</p>
             <div className="mt-5">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-bronze-400">Corporate Briefing</div>
+              <div className="text-[11px] font-bold uppercase tracking-wider text-bronze-400">{t("Corporate Briefing")}</div>
               <div className="mt-2"><Newsletter /></div>
             </div>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
             {groups.map((group) => <nav key={group.title} aria-label={group.title}>
-              <h2 className="text-xs font-bold uppercase tracking-wider text-bronze-400">{group.title}</h2>
-              <ul className="mt-3 space-y-2">{group.links.map(([label, href]) => <li key={label}><a href={href.startsWith("#") && isServicesPage && href !== "#contact" ? import.meta.env.BASE_URL + href : href} className="text-sm text-white/70 hover:text-bronze-300">{label}</a></li>)}</ul>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-bronze-400">{t(group.title)}</h2>
+              <ul className="mt-3 space-y-2">{group.links.map(([label, href]) => <li key={label}><a href={href.startsWith("#") && isServicesPage && href !== "#contact" ? import.meta.env.BASE_URL + href : href} className="text-sm text-white/70 hover:text-bronze-300">{t(label)}</a></li>)}</ul>
             </nav>)}
           </div>
 
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-bronze-400">Contact</div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-bronze-400">{t("Contact")}</div>
             <div className="mt-4 space-y-3 text-sm text-white/70">
               <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-start gap-3 transition hover:text-bronze-300">
                 <EnvelopeSimple className="mt-0.5 h-5 w-5 shrink-0 text-bronze-400" weight="fill" /> {CONTACT_EMAIL}
@@ -149,7 +153,7 @@ function FooterAndContact({ isServicesPage }: { isServicesPage: boolean }) {
               {SOCIALS.map((s) => (
                 <a key={s.name} href={s.url} target="_blank" rel="noreferrer" aria-label={s.name}
                   className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-forest-900/60 text-white/60 transition hover:border-bronze-500/50 hover:text-bronze-300">
-                  {s.name === "X" ? <span className="font-semibold" aria-hidden="true">𝕏</span> : <SectorIcon name={s.icon} className="h-5 w-5" weight="fill" />}
+                  <SectorIcon name={s.icon} className="h-5 w-5" weight="fill" />
                 </a>
               ))}
             </div>
@@ -189,7 +193,7 @@ export default function App() {
     () => ({
       lang,
       setLang,
-      t: (key: string) => TRANSLATIONS[lang][key] ?? TRANSLATIONS.en[key] ?? key,
+      t: (key: string) => TRANSLATIONS[lang][key] ?? finalTranslation(lang, key) ?? TRANSLATIONS.en[key] ?? key,
     }),
     [lang]
   );

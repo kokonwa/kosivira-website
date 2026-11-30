@@ -100,7 +100,7 @@ function Navbar({ isServicesPage }: { isServicesPage: boolean }) {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5">
         <a href={destination("home")} onClick={() => setMenu(false)} className="group flex min-w-0 items-center gap-2.5">
-          <img src={`${import.meta.env.BASE_URL}kosivira-mark.svg`} alt="" className="h-9 w-9 shrink-0 rounded-md" />
+          <img src={`${import.meta.env.BASE_URL}kosivira-silver-emblem.webp`} alt="" className="h-12 w-12 shrink-0 rounded-md bg-white object-contain" />
           <span className="min-w-0 font-display text-[15px] font-bold leading-tight tracking-tight text-white">
             <span className="block truncate">KOSIVIRA</span>
             <span className="block text-[9px] font-semibold uppercase tracking-[0.14em] text-white/55">{t("brandSubtitle")}</span>

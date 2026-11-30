@@ -93,7 +93,7 @@ export default function FutureProductsAndLeadership() {
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-bronze-400">
               <Users className="h-4 w-4" weight="fill" /> {t("leadership")}
             </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">Executive Leadership</h2>
+            <h2 className="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">{t("Executive Leadership")}</h2>
           </Reveal>
 
           {/* Executive profile */}

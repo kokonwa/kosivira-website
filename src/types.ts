@@ -26,6 +26,7 @@ export interface BusinessArea {
   summary: string;
   detail: string;
   outlook: string;
+  ventures?: { name: string; image?: string }[];
 }
 
 export interface FutureProduct {
