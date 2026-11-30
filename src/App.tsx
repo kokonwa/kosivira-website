@@ -104,7 +104,7 @@ function FooterAndContact({ isServicesPage }: { isServicesPage: boolean }) {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_1fr_1.2fr]">
           <div>
             <div className="flex items-center gap-2.5">
-              <img src={`${import.meta.env.BASE_URL}kosivira-silver-emblem.webp`} alt="" className="h-12 w-12 shrink-0 rounded-md bg-white object-contain" />
+              <img src={`${import.meta.env.BASE_URL}kosivira-silver-emblem.webp`} alt="" className="h-12 w-12 shrink-0 object-contain" />
               <span className="font-display text-lg font-bold text-white">{LEGAL_NAME}</span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/55">

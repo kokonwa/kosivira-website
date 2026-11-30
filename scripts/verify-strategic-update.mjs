@@ -33,11 +33,27 @@ try {
     const logos = page.locator("header img[src$=\"kosivira-silver-emblem.webp\"], footer img[src$=\"kosivira-silver-emblem.webp\"]");
     assert.equal(await logos.count(), 2);
     for (const logo of await logos.all()) assert(await logo.evaluate(async (image) => { await image.decode(); return image.naturalWidth > 0; }));
-    assert.equal(await page.locator('link[rel="icon"]').getAttribute("href"), "/favicon.ico");
-    assert.equal((await page.request.get(origin + "/favicon.ico")).status(), 200);
+    assert.equal(await page.locator('link[rel="icon"]').getAttribute("href"), "/favicon.png");
+    assert.equal((await page.request.get(origin + "/favicon.png")).status(), 200);
+    for (const source of ["/favicon.png", "/kosivira-silver-emblem.webp"]) {
+      assert(await page.evaluate(async (url) => {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const context = canvas.getContext("2d");
+        context.drawImage(image, 0, 0);
+        const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+        return pixels[3] === 0 && pixels.some((value, i) => i % 4 === 3 && value === 255);
+      }, source), source + " must contain transparent and opaque pixels");
+    }
+    assert.doesNotMatch(await page.locator('meta[name="keywords"]').getAttribute("content"), /generated project|react|vite|nextjs/i);
     assert.match(await page.locator('meta[property="og:image"]').getAttribute("content"), /kosivira-social-card\.webp$/);
     if (width < 1280) {
       await navbar.getByRole("button", { name: "Menu" }).click();
+      await page.waitForFunction(() => [...document.querySelectorAll("header nav")].some(nav => nav.offsetHeight > 250 && Number(getComputedStyle(nav).opacity) > 0.99));
       await page.screenshot({ path: "review-screenshots/mobile-navigation-" + width + ".png", animations: "disabled" });
     }
     await navbar.locator("summary:visible").filter({ hasText: "Our Businesses" }).click();
