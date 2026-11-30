@@ -26,6 +26,8 @@ try {
     await page.getByRole("heading", { name: "Building the Golden Horizon of Industry" }).waitFor();
     await page.getByRole("link", { name: "Explore Our Services" }).first().waitFor();
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Homepage must fit the viewport");
+    const heroImage = page.getByRole("img", { name: "Illustration of a future industrial landscape" });
+    assert(await heroImage.evaluate(async (image) => { await image.decode(); return image.naturalWidth > 0; }), "The preserved hero image must load");
     await page.screenshot({ path: "review-screenshots/home-" + width + ".png", animations: "disabled" });
     const navbar = page.locator("header");
     if (width < 1280) await navbar.getByRole("button", { name: "Menu" }).click();

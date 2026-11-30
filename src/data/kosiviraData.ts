@@ -15,7 +15,7 @@ export const FOUNDER_PORTRAIT = `${import.meta.env.BASE_URL}favour-leadership.jp
 
 // ---------- Imagery ----------
 export const IMG = {
-  hero: "https://dala-prod-public-storage.s3.eu-west-1.amazonaws.com/generated-images/6f482be6-38ae-40f5-8ef7-ec5f39668f1c/hero-industrial-13709a39-1794216060549.webp",
+  hero: import.meta.env.BASE_URL + "kosivira-industrial-vision.webp",
   water: "https://dala-prod-public-storage.s3.eu-west-1.amazonaws.com/generated-images/6f482be6-38ae-40f5-8ef7-ec5f39668f1c/water-plant-1ba571fe-1794216060438.webp",
   construction: "https://dala-prod-public-storage.s3.eu-west-1.amazonaws.com/generated-images/6f482be6-38ae-40f5-8ef7-ec5f39668f1c/construction-b0567df4-1794216060724.webp",
   solar: "https://dala-prod-public-storage.s3.eu-west-1.amazonaws.com/generated-images/6f482be6-38ae-40f5-8ef7-ec5f39668f1c/solar-energy-bb24a96b-1794216060100.webp",

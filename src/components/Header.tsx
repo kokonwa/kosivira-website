@@ -107,10 +107,10 @@ function Navbar({ isServicesPage }: { isServicesPage: boolean }) {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-1 xl:flex">
+        <nav className="hidden items-center xl:flex [&:lang(en)]:whitespace-nowrap">
           {NAV.map((n) => (
             n.id === "businesses" ? <details key={n.id} className="group relative">
-              <summary className="cursor-pointer list-none rounded-full px-3 py-2 text-[13px] font-medium text-white/80 hover:bg-forest-800">{t(n.key)} <span aria-hidden="true">⌄</span></summary>
+              <summary className="cursor-pointer list-none rounded-full px-2.5 py-2 text-[13px] font-medium text-white/80 hover:bg-forest-800">{t(n.key)} <span aria-hidden="true">⌄</span></summary>
               <div className="z-50 grid min-w-40 gap-1 rounded-lg border border-bronze-600/30 bg-forest-950 p-2 lg:absolute">
                 {["services", "innovation", "industries"].map((id) => <a key={id} href={destination(id)} onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); setMenu(false); }} className="rounded px-3 py-2 text-sm text-white/80 hover:bg-forest-800">{t(id)}</a>)}
               </div>
@@ -128,7 +128,7 @@ function Navbar({ isServicesPage }: { isServicesPage: boolean }) {
         <div className="flex items-center gap-2.5">
           <LanguageSwitcher />
           <a href={destination("partner")} onClick={() => setMenu(false)}
-            className="hidden rounded-full bg-gradient-to-r from-bronze-400 to-bronze-600 px-4 py-2 text-[13px] font-bold text-forest-950 shadow-lg shadow-bronze-600/20 transition hover:brightness-110 sm:block"
+            className="hidden shrink-0 whitespace-nowrap rounded-full bg-gradient-to-r from-bronze-400 to-bronze-600 px-4 py-2 text-[13px] font-bold text-forest-950 shadow-lg shadow-bronze-600/20 transition hover:brightness-110 sm:block"
           >
             {t("partnerCta")}
           </a>
