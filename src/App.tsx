@@ -1,31 +1,28 @@
 import { useEffect, useMemo, useState } from "react";
-import { Toaster, toast } from "sonner";
-import { motion } from "framer-motion";
+import { Toaster } from "sonner";
+import { motion, MotionConfig } from "framer-motion";
 import {
-  EnvelopeSimple, Handshake, Lightbulb, MapPin, PaperPlaneTilt,
+  EnvelopeSimple, MapPin,
   Phone, ShieldCheck, Target, WhatsappLogo,
 } from "@phosphor-icons/react";
 import Header from "@/components/Header";
-import BusinessesDirectory from "@/components/BusinessesDirectory";
+import BusinessHub from "@/components/BusinessHub";
+import DigitalServices from "@/components/DigitalServices";
+import { DIGITAL_SERVICES_URL } from "@/data/strategy";
 import FutureProductsAndLeadership from "@/components/FutureProductsAndLeadership";
 import PartnershipAndNews from "@/components/PartnershipAndNews";
 import {
-  BRAND_NAME, CONTACT_EMAIL, CONTACT_PHONES, HEADQUARTERS, WHATSAPP_LINK,
+  LEGAL_NAME, CONTACT_EMAIL, CONTACT_PHONES, HEADQUARTERS, WHATSAPP_LINK,
 } from "@/data/kosiviraData";
 import { LanguageContext, TRANSLATIONS, SectorIcon } from "@/data/kosiviraContent";
 import { SOCIALS } from "@/data/kosiviraData";
 import type { Lang } from "@/types";
 
-function scrollTo(id: string) {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
 const VALUES = [
-  { icon: "ShieldCheck", title: "Integrity & Governance", text: "Every sector operates under transparent governance, ESG discipline and accountable leadership." },
-  { icon: "Target", title: "Durable Prosperity", text: "We build assets that outlast cycles — water, energy, roads and skills that compound for generations." },
-  { icon: "Lightbulb", title: "Innovation First", text: "From precision agritech to clean power, we deploy technology where it creates the most human value." },
-  { icon: "Handshake", title: "Partnership Culture", text: "Equity, joint ventures and sponsorships are how we scale — no one builds a horizon alone." },
+  { icon: "ShieldCheck", title: "Integrity & Governance", text: "We aim to build transparent governance, ethical business practices and accountable leadership." },
+  { icon: "Target", title: "Durable Prosperity", text: "We aim to create lasting opportunities through responsible investment in water, energy, infrastructure and skills." },
+  { icon: "Lightbulb", title: "Innovation First", text: "We pursue engineering and technology that improve how people live, work, learn, communicate and travel." },
+  { icon: "Handshake", title: "Partnership Culture", text: "We seek research collaboration, grants and strategic partnerships for responsible growth." },
 ];
 
 function About() {
@@ -38,35 +35,29 @@ function About() {
             viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55, ease: "easeOut" }}
           >
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-bronze-400">
-              <MapPin className="h-4 w-4" weight="fill" /> About {BRAND_NAME} Ltd
+              <MapPin className="h-4 w-4" weight="fill" /> About {LEGAL_NAME}
             </p>
             <h2 className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold leading-[1.1] text-white">
-              A conglomerate engineered for <span className="text-gradient-gold">generational impact</span>
+              An enterprise built for <span className="text-gradient-gold">generational impact</span>
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-white/70">
-              {BRAND_NAME} Ltd is a multi-industry group founded by Favour Ezeonyebuchi, structured across
-              twenty sectors spanning industry, energy, consumer, logistics, aviation and social welfare.
-              Our thesis is simple: lasting prosperity is engineered when infrastructure, clean energy and
-              human capital are built to work together.
+              {LEGAL_NAME} is an emerging global enterprise founded in Nigeria with a long-term vision to advance engineering, technology, innovation, manufacturing and sustainable industrial development across multiple industries.
+              Our journey begins with digital services, technology development and research. This commercial foundation supports future expansion into engineering, manufacturing, agriculture, healthcare, infrastructure, education, energy and commerce.
+              Through research, entrepreneurship and responsible investment, KOSIVIRA aspires to build businesses that improve everyday life and create economic opportunities.
             </p>
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="rounded-2xl border border-bronze-600/25 bg-forest-950/50 p-5">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-bronze-300">Our Mission</div>
                 <h3 className="mt-2 font-display text-lg font-bold text-white">Engineering the Future</h3>
                 <p className="mt-2 text-[13px] leading-relaxed text-white/70">
-                  We develop practical, accessible products and services that improve everyday life. Across
-                  technology, industry and essential services, we bring together intelligent design,
-                  connectivity and responsible enterprise to solve problems people face.
+                  To develop practical solutions, innovative technologies, responsible businesses and industrial capabilities that improve everyday life, create economic opportunities and contribute to sustainable global development.
                 </p>
               </div>
               <div className="rounded-2xl border border-bronze-600/25 bg-forest-950/50 p-5">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-bronze-300">Our Vision</div>
                 <h3 className="mt-2 font-display text-lg font-bold text-white">Shaping Intelligent Living</h3>
                 <p className="mt-2 text-[13px] leading-relaxed text-white/70">
-                  We envision a future where intelligent technology and human-centred design make everyday
-                  life safer, more connected and more inclusive. From Nigeria, we aim to build a globally
-                  recognised group that advances accessibility, AI and smart systems alongside the essential
-                  products and services communities rely on.
+                  To build a globally recognized, diversified enterprise that advances engineering, technology, industry and human development through innovation and sustainable growth.
                 </p>
               </div>
             </div>
@@ -95,33 +86,14 @@ function About() {
 }
 
 function Newsletter() {
-  const [email, setEmail] = useState("");
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast.error("Enter a valid email."); return; }
-    setEmail("");
-    toast.success("You're subscribed to the Kosivira corporate briefing.");
-  };
-  return (
-    <form onSubmit={submit} className="flex w-full max-w-sm items-center gap-2 rounded-full border border-white/15 bg-forest-950/60 p-1.5">
-      <input
-        value={email} onChange={(e) => setEmail(e.target.value)}
-        placeholder="Work email" aria-label="Email"
-        className="min-w-0 flex-1 bg-transparent px-3 text-sm text-white placeholder-white/40 outline-none"
-      />
-      <button type="submit" className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-bronze-400 to-bronze-600 px-4 py-2 text-xs font-bold text-forest-950 transition hover:brightness-110">
-        <PaperPlaneTilt className="h-4 w-4" weight="fill" /> Subscribe
-      </button>
-    </form>
-  );
+  return <p className="text-sm text-white/65">Online subscriptions are currently unavailable.</p>;
 }
 
-function FooterAndContact() {
-  const links = [
-    { id: "about", label: "About Us" }, { id: "businesses", label: "Our Businesses" },
-    { id: "operations", label: "Operational Presence" }, { id: "products", label: "Future Products" }, { id: "leadership", label: "Leadership" },
-    { id: "partner", label: "Partner With Us" }, { id: "impact", label: "Social Impact" },
-    { id: "news", label: "Newsroom" },
+function FooterAndContact({ isServicesPage }: { isServicesPage: boolean }) {
+  const groups = [
+    { title: "Explore", links: [["About Us", "#about"], ["Our Businesses", "#businesses"], ["Digital Services", DIGITAL_SERVICES_URL], ["Innovation & Research", "#innovation"], ["Our Industries", "#industries"], ["Future Products", "#products"]] },
+    { title: "Corporate", links: [["Leadership", "#leadership"], ["Corporate Origins & Global Vision", "#operations"], ["Partner With Us", "#partner"], ["Social Impact", "#impact"], ["Corporate Newsroom", "#news"], ["Contact", "#contact"]] },
+    { title: "Governance", links: [["Corporate Governance", "#governance"], ["Confidentiality", "#confidentiality"], ["Sustainability Commitments", "#sustainability"]] },
   ];
   return (
     <footer id="contact" className="relative border-t border-bronze-600/20 bg-forest-950">
@@ -130,27 +102,23 @@ function FooterAndContact() {
           <div>
             <div className="flex items-center gap-2.5">
               <img src={`${import.meta.env.BASE_URL}kosivira-mark.svg`} alt="" className="h-10 w-10 shrink-0 rounded-md" />
-              <span className="font-display text-lg font-bold text-white">{BRAND_NAME} <span className="text-bronze-300">Ltd</span></span>
+              <span className="font-display text-lg font-bold text-white">{LEGAL_NAME}</span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/55">
-              A twenty-sector industrial conglomerate building the golden horizon of sustainable,
-              human-centred enterprise across Africa and beyond.
+              Kosivira Golden Horizon Limited is an emerging global enterprise advancing engineering, technology, innovation and sustainable industrial development across Africa and beyond.
             </p>
+            <p className="mt-3 text-sm font-semibold text-bronze-300">Building the Golden Horizon of Industry.</p>
             <div className="mt-5">
               <div className="text-[11px] font-bold uppercase tracking-wider text-bronze-400">Corporate Briefing</div>
               <div className="mt-2"><Newsletter /></div>
             </div>
           </div>
 
-          <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-bronze-400">Explore</div>
-            <ul className="mt-4 space-y-2.5">
-              {links.map((l) => (
-                <li key={l.id}>
-                  <button onClick={() => scrollTo(l.id)} className="text-sm text-white/60 transition hover:text-bronze-300">{l.label}</button>
-                </li>
-              ))}
-            </ul>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {groups.map((group) => <nav key={group.title} aria-label={group.title}>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-bronze-400">{group.title}</h2>
+              <ul className="mt-3 space-y-2">{group.links.map(([label, href]) => <li key={label}><a href={href.startsWith("#") && isServicesPage && href !== "#contact" ? import.meta.env.BASE_URL + href : href} className="text-sm text-white/70 hover:text-bronze-300">{label}</a></li>)}</ul>
+            </nav>)}
           </div>
 
           <div>
@@ -164,6 +132,7 @@ function FooterAndContact() {
                   <WhatsappLogo className="mt-0.5 h-5 w-5 shrink-0 text-bronze-400" weight="fill" /> WhatsApp
                 </a>
               )}
+              <a href={isServicesPage ? "#enquiry" : DIGITAL_SERVICES_URL + "#enquiry"} className="text-bronze-300 underline">Send a business enquiry</a>
               {CONTACT_PHONES.map((phone) => (
                 <a key={phone.href} href={phone.href} className="flex items-start gap-3 transition hover:text-bronze-300">
                   <Phone className="mt-0.5 h-5 w-5 shrink-0 text-bronze-400" weight="fill" /> {phone.label}
@@ -172,8 +141,7 @@ function FooterAndContact() {
               <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-bronze-400" weight="fill" />
                 <div>
-                  <p className="font-semibold text-white">Headquarters</p>
-                  <p>{HEADQUARTERS}</p>
+                  <p className="font-semibold text-white">Founded in {HEADQUARTERS}.</p>
                 </div>
               </div>
             </div>
@@ -189,9 +157,9 @@ function FooterAndContact() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-center sm:flex-row sm:text-left">
-          <p className="text-xs text-white/40">© {new Date().getFullYear()} {BRAND_NAME} Ltd. All rights reserved.</p>
+          <p className="text-xs text-white/40">© {new Date().getFullYear()} {LEGAL_NAME}. All rights reserved.</p>
           <div className="flex items-center gap-2 text-xs text-white/40">
-            <ShieldCheck className="h-4 w-4 text-bronze-400" weight="fill" /> Confidentiality · ESG · Governance
+            <ShieldCheck className="h-4 w-4 text-bronze-400" weight="fill" /> Responsible Enterprise
           </div>
         </div>
       </div>
@@ -201,14 +169,20 @@ function FooterAndContact() {
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => {
-    const saved = typeof window !== "undefined" ? window.localStorage.getItem("kosivira-lang") : null;
-    return (saved as Lang) || "en";
+    try {
+      const saved = window.localStorage.getItem("kosivira-lang");
+      return saved && Object.hasOwn(TRANSLATIONS, saved) ? saved as Lang : "en";
+    } catch {
+      return "en";
+    }
   });
+  const isServicesPage = window.location.pathname.endsWith("/digital-services.html");
   const [prefillSector, setPrefillSector] = useState("");
 
   useEffect(() => {
-    window.localStorage.setItem("kosivira-lang", lang);
-    document.documentElement.lang = lang;
+    try { window.localStorage.setItem("kosivira-lang", lang); } catch { /* Language remains available for this page. */ }
+    // The corporate articles and service descriptions are authored in English.
+    document.documentElement.lang = "en";
   }, [lang]);
 
   const value = useMemo(
@@ -222,31 +196,35 @@ export default function App() {
 
   return (
     <LanguageContext.Provider value={value}>
+      <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-forest-950 text-white">
-        <Header />
+        <Header isServicesPage={isServicesPage} />
         <main>
+          {isServicesPage ? <DigitalServices /> : <>
           <About />
           <section id="operations" className="border-t border-white/5 bg-forest-950 px-5 py-16 sm:py-20">
             <div className="mx-auto max-w-7xl">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-bronze-400">Where We Operate</p>
-              <h2 className="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">Operational Presence</h2>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-bronze-400">Founded in Nigeria</p>
+              <h2 className="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">Corporate Origins & Global Vision</h2>
               <div className="mt-6 flex items-start gap-4 rounded-2xl border border-bronze-600/25 bg-forest-900/50 p-5 sm:p-6">
                 <MapPin className="mt-1 h-6 w-6 shrink-0 text-bronze-300" weight="fill" aria-hidden="true" />
                 <div>
                   <h3 className="font-display text-xl font-bold text-white">{HEADQUARTERS}</h3>
-                  <p className="mt-1 text-sm font-semibold text-bronze-300">Corporate Headquarters</p>
-                  <p className="mt-2 text-sm leading-relaxed text-white/70">Our base for corporate strategy, business development and partnerships.</p>
+                  <p className="mt-1 text-sm font-semibold text-bronze-300">Founding location</p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">Founded in Nigeria with a global outlook, KOSIVIRA is building the foundation for future commercial, technological and industrial expansion across Africa and international markets.</p>
                 </div>
               </div>
             </div>
           </section>
-          <BusinessesDirectory onPropose={setPrefillSector} />
+          <BusinessHub onPropose={setPrefillSector} />
           <FutureProductsAndLeadership />
           <PartnershipAndNews prefill={prefillSector} />
+          </>}
         </main>
-        <FooterAndContact />
+        <FooterAndContact isServicesPage={isServicesPage} />
       </div>
       <Toaster theme="dark" position="top-center" richColors toastOptions={{ style: { background: "#0a1f18", color: "#eef2ef" } }} />
+      </MotionConfig>
     </LanguageContext.Provider>
   );
 }

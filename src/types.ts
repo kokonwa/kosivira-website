@@ -1,10 +1,12 @@
 export type Lang = "en" | "fr" | "de" | "es" | "pt";
 
 export type Stage =
-  | "Active Priority"
-  | "In Planning"
+  | "Strategic Priority"
+  | "Future Venture"
+  | "Pre-launch Planning"
+  | "Research & Exploration"
   | "Concept"
-  | "Long-Term Vision";
+  | "Long-term Vision";
 
 export type Category =
   | "Industry & Infrastructure"
@@ -13,11 +15,6 @@ export type Category =
   | "Logistics & Aviation"
   | "Social Impact & Welfare"
   | "Technology, Research & Engineering";
-
-export interface Metric {
-  label: string;
-  value: string;
-}
 
 export interface BusinessArea {
   id: string;
@@ -28,8 +25,7 @@ export interface BusinessArea {
   image: string;
   summary: string;
   detail: string;
-  metrics: Metric[];
-  caseStudy: string;
+  outlook: string;
 }
 
 export interface FutureProduct {
@@ -47,7 +43,6 @@ export interface Leader {
   role: string;
   bio: string;
   photo?: string;
-  preview?: boolean;
 }
 
 export interface TimelineEvent {
@@ -62,7 +57,6 @@ export interface NewsArticle {
   id: string;
   title: string;
   category: string;
-  date: string;
   excerpt: string;
   body: string;
   image: string;

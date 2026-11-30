@@ -36,6 +36,12 @@ export default defineConfig({
     },
   },
   build: {
+    rollupOptions: {
+      input: {
+        home: path.resolve(__dirname, "index.html"),
+        digitalServices: path.resolve(__dirname, "digital-services.html"),
+      },
+    },
     chunkSizeWarningLimit: 5000, // Increases the limit to 5MB
   },
 });

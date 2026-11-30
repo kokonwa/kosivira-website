@@ -5,9 +5,9 @@ import {
 } from "@phosphor-icons/react";
 import { useT, LANGS } from "@/data/kosiviraContent";
 import {
-  BRAND_NAME, HEADQUARTERS, HERO_IMAGE, WHATSAPP_LINK,
+  BUSINESS_AREAS, HEADQUARTERS, HERO_IMAGE, WHATSAPP_LINK,
 } from "@/data/kosiviraData";
-import type { Lang } from "@/types";
+import { DIGITAL_SERVICES_URL } from "@/data/strategy";
 
 const NAV: { id: string; key: string }[] = [
   { id: "home", key: "home" },
@@ -38,10 +38,10 @@ function LanguageSwitcher() {
   }, []);
   const active = LANGS.find((l) => l.code === lang);
   return (
-    <div className="relative" ref={ref}>
+    <div className="relative" lang={lang} ref={ref} onKeyDown={(event) => { if (event.key === "Escape" && open) { setOpen(false); ref.current?.querySelector("button")?.focus(); } }}>
       <button
         onClick={() => setOpen((o) => !o)}
-        aria-label={t("contact") + " language"}
+        aria-label={t("language")} aria-expanded={open}
         className="flex items-center gap-1.5 rounded-full border border-bronze-600/40 bg-forest-900/60 px-3 py-1.5 text-xs font-semibold text-bronze-300 transition hover:border-bronze-500 hover:bg-forest-800"
       >
         <Globe className="h-4 w-4" weight="bold" />
@@ -57,15 +57,17 @@ function LanguageSwitcher() {
             transition={{ duration: 0.16 }}
             className="absolute right-0 z-50 mt-2 w-40 overflow-hidden rounded-xl border border-bronze-600/30 bg-forest-900 py-1 shadow-2xl shadow-black/50"
           >
+            <li className="px-4 py-2 text-xs text-white/65">{t("languageHint")}</li>
             {LANGS.map((l) => (
               <li key={l.code}>
                 <button
-                  onClick={() => { setLang(l.code as Lang); setOpen(false); }}
+                  aria-pressed={l.code === lang}
+                  onClick={() => { setLang(l.code); setOpen(false); ref.current?.querySelector("button")?.focus(); }}
                   className={`flex w-full items-center justify-between px-4 py-2 text-sm transition hover:bg-forest-700 ${
                     l.code === active?.code ? "text-bronze-300" : "text-white/80"
                   }`}
                 >
-                  {l.label}
+                  <span lang={l.code}>{l.label}</span>
                   {l.code === active?.code && <span className="h-1.5 w-1.5 rounded-full bg-bronze-400" />}
                 </button>
               </li>
@@ -77,8 +79,8 @@ function LanguageSwitcher() {
   );
 }
 
-function Navbar() {
-  const { t } = useT();
+function Navbar({ isServicesPage }: { isServicesPage: boolean }) {
+  const { t, lang } = useT();
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
   useEffect(() => {
@@ -87,9 +89,9 @@ function Navbar() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  const go = (id: string) => { setMenu(false); scrollTo(id); };
+  const destination = (id: string) => (isServicesPage ? import.meta.env.BASE_URL : "") + "#" + id;
   return (
-    <header
+    <header lang={lang}
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
         scrolled
           ? "border-b border-bronze-600/20 bg-forest-950/90 backdrop-blur-md"
@@ -97,39 +99,43 @@ function Navbar() {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5">
-        <button onClick={() => go("home")} className="group flex min-w-0 items-center gap-2.5">
+        <a href={destination("home")} onClick={() => setMenu(false)} className="group flex min-w-0 items-center gap-2.5">
           <img src={`${import.meta.env.BASE_URL}kosivira-mark.svg`} alt="" className="h-9 w-9 shrink-0 rounded-md" />
-          <img src={`${import.meta.env.BASE_URL}kosivira-tech-mark.png`} alt="Kosivira Tech smart devices mark" className="h-8 w-8 shrink-0 object-contain" />
           <span className="min-w-0 font-display text-[15px] font-bold leading-tight tracking-tight text-white">
-            <span className="block truncate">Kosivira <span className="text-bronze-300">Golden Horizon Company</span></span>
-            <span className="block text-[9px] font-semibold uppercase tracking-[0.14em] text-white/55">Kosivira Tech · Smart Devices</span>
+            <span className="block truncate">KOSIVIRA</span>
+            <span className="block text-[9px] font-semibold uppercase tracking-[0.14em] text-white/55">{t("brandSubtitle")}</span>
           </span>
-        </button>
+        </a>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-1 xl:flex">
           {NAV.map((n) => (
-            <button
+            n.id === "businesses" ? <details key={n.id} className="group relative">
+              <summary className="cursor-pointer list-none rounded-full px-3 py-2 text-[13px] font-medium text-white/80 hover:bg-forest-800">{t(n.key)} <span aria-hidden="true">⌄</span></summary>
+              <div className="z-50 grid min-w-40 gap-1 rounded-lg border border-bronze-600/30 bg-forest-950 p-2 lg:absolute">
+                {["services", "innovation", "industries"].map((id) => <a key={id} href={destination(id)} onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); setMenu(false); }} className="rounded px-3 py-2 text-sm text-white/80 hover:bg-forest-800">{t(id)}</a>)}
+              </div>
+            </details> :
+            <a
               key={n.id}
-              onClick={() => go(n.id)}
+              href={destination(n.id)} onClick={() => setMenu(false)}
               className="rounded-full px-3 py-2 text-[13px] font-medium text-white/70 transition hover:bg-forest-800 hover:text-bronze-300"
             >
               {t(n.key)}
-            </button>
+            </a>
           ))}
         </nav>
 
         <div className="flex items-center gap-2.5">
           <LanguageSwitcher />
-          <button
-            onClick={() => go("partner")}
+          <a href={destination("partner")} onClick={() => setMenu(false)}
             className="hidden rounded-full bg-gradient-to-r from-bronze-400 to-bronze-600 px-4 py-2 text-[13px] font-bold text-forest-950 shadow-lg shadow-bronze-600/20 transition hover:brightness-110 sm:block"
           >
             {t("partnerCta")}
-          </button>
+          </a>
           <button
             onClick={() => setMenu((m) => !m)}
-            aria-label="Menu"
-            className="grid h-9 w-9 place-items-center rounded-md border border-bronze-600/30 bg-forest-900/60 text-bronze-300 lg:hidden"
+            aria-label={t("menu")} aria-expanded={menu}
+            className="grid h-9 w-9 place-items-center rounded-md border border-bronze-600/30 bg-forest-900/60 text-bronze-300 xl:hidden"
           >
             {menu ? <X className="h-5 w-5" /> : <List className="h-5 w-5" />}
           </button>
@@ -143,24 +149,29 @@ function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="overflow-hidden border-t border-bronze-600/20 bg-forest-950/97 lg:hidden"
+            className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-bronze-600/20 bg-forest-950/97 xl:hidden"
           >
             <div className="mx-auto grid max-w-7xl gap-1 px-5 py-4">
               {NAV.map((n) => (
-                <button
+            n.id === "businesses" ? <details key={n.id} className="group relative">
+              <summary className="cursor-pointer list-none rounded-full px-3 py-2 text-[13px] font-medium text-white/80 hover:bg-forest-800">{t(n.key)} <span aria-hidden="true">⌄</span></summary>
+              <div className="z-50 grid min-w-40 gap-1 rounded-lg border border-bronze-600/30 bg-forest-950 p-2 lg:absolute">
+                {["services", "innovation", "industries"].map((id) => <a key={id} href={destination(id)} onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); setMenu(false); }} className="rounded px-3 py-2 text-sm text-white/80 hover:bg-forest-800">{t(id)}</a>)}
+              </div>
+            </details> :
+                <a
                   key={n.id}
-                  onClick={() => go(n.id)}
+              href={destination(n.id)} onClick={() => setMenu(false)}
                   className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-white/80 transition hover:bg-forest-800 hover:text-bronze-300"
                 >
                   {t(n.key)}
-                </button>
+                </a>
               ))}
-              <button
-                onClick={() => go("partner")}
+              <a href={destination("partner")} onClick={() => setMenu(false)}
                 className="mt-2 rounded-full bg-gradient-to-r from-bronze-400 to-bronze-600 px-4 py-2.5 text-sm font-bold text-forest-950"
               >
                 {t("partnerCta")}
-              </button>
+              </a>
             </div>
           </motion.nav>
         )}
@@ -170,15 +181,15 @@ function Navbar() {
 }
 
 function Hero() {
-  const { t } = useT();
+  const { t, lang } = useT();
   const [video, setVideo] = useState(false);
   const metrics = [
-    { value: "20+", label: "Business Sectors" },
-    { value: "12+", label: "Countries & Regions" },
-    { value: "100%", label: "Sustainable Focus" },
+    { value: String(BUSINESS_AREAS.length), label: t("strategicAreas") },
+    { value: t("global"), label: t("globalVision") },
+    { value: t("commitment"), label: t("sustainability") },
   ];
   return (
-    <section id="home" className="relative min-h-[100svh] w-full overflow-hidden">
+    <section lang={lang} id="home" className="relative min-h-[100svh] w-full overflow-hidden">
       <motion.div
         className="absolute inset-0"
         animate={video ? { scale: [1, 1.08, 1] } : { scale: 1 }}
@@ -186,7 +197,7 @@ function Hero() {
       >
         <img
           src={HERO_IMAGE}
-          alt="Kosivira Golden Horizon industrial conglomerate"
+          alt="Illustration of a future industrial landscape"
           className="h-full w-full object-cover"
         />
       </motion.div>
@@ -236,7 +247,7 @@ function Hero() {
           className="mt-8 flex flex-wrap items-center gap-3"
         >
           <button
-            onClick={() => scrollTo("businesses")}
+            onClick={() => { if (window.location.hash === "#businesses") scrollTo("businesses"); else window.location.hash = "businesses"; }}
             className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-bronze-400 to-bronze-600 px-6 py-3 text-sm font-bold text-forest-950 shadow-xl shadow-bronze-600/20 transition hover:brightness-110"
           >
             {t("explore")}
@@ -248,16 +259,18 @@ function Hero() {
           >
             {t("partnerCta")}
           </button>
+          <a href={DIGITAL_SERVICES_URL} className="inline-flex rounded-full border border-bronze-500/50 bg-forest-900/60 px-6 py-3 text-sm font-semibold text-bronze-300 hover:bg-forest-800">{t("exploreServices")}</a>
         </motion.div>
 
         <div className="mt-10 flex flex-wrap items-center gap-3">
           <button
-            onClick={() => setVideo((v) => !v)}
+            onClick={() => setVideo((v) => !v)} aria-pressed={video}
             className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-forest-900/50 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/70 backdrop-blur transition hover:text-bronze-300"
           >
             {video ? <Pause className="h-3.5 w-3.5" weight="fill" /> : <Play className="h-3.5 w-3.5" weight="fill" />}
-            {video ? "Cinematic Mode: On" : "Simulate Corporate Video"}
+            {video ? t("stopSimulation") : t("startSimulation")}
           </button>
+          <p className="text-xs text-white/70">{t("illustration")}</p>
           {WHATSAPP_LINK && (
             <a
               href={WHATSAPP_LINK}
@@ -272,14 +285,14 @@ function Hero() {
 
         <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-bronze-300">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-bronze-500/30 bg-forest-950/70 px-3 py-1.5">
-            <MapPin className="h-4 w-4" weight="fill" /> Headquarters · {HEADQUARTERS}
+            <MapPin className="h-4 w-4" weight="fill" /> {t("foundedIn")} {HEADQUARTERS}
           </span>
         </div>
 
         <div className="mt-12 grid max-w-2xl grid-cols-3 gap-4 border-t border-white/10 pt-8">
           {metrics.map((m) => (
             <div key={m.label}>
-              <div className="font-display text-3xl font-extrabold text-bronze-300 sm:text-4xl">{m.value}</div>
+              <div className="font-display break-words text-lg font-extrabold text-bronze-300 sm:text-3xl">{m.value}</div>
               <div className="mt-1 text-[11px] font-medium uppercase tracking-wider text-white/50 sm:text-xs">
                 {m.label}
               </div>
@@ -291,11 +304,11 @@ function Hero() {
   );
 }
 
-export default function Header() {
+export default function Header({ isServicesPage }: { isServicesPage: boolean }) {
   return (
     <>
-      <Navbar />
-      <Hero />
+      <Navbar isServicesPage={isServicesPage} />
+      {!isServicesPage && <Hero />}
     </>
   );
 }

@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import {
   ArrowRight, CheckCircle, Cube, Sparkle, Star, Users,
 } from "@phosphor-icons/react";
-import { BOARD, FOUNDER, FUTURE_PRODUCTS, TIMELINE, useT } from "@/data/kosiviraContent";
+import { FOUNDER, FUTURE_PRODUCTS, TIMELINE, useT } from "@/data/kosiviraContent";
 
 function scrollTo(id: string) {
   const el = document.getElementById(id);
@@ -39,11 +39,10 @@ export default function FutureProductsAndLeadership() {
             <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold text-white">
-                  Concepts &amp; <span className="text-gradient-gold">Pre-Production</span>
+                  Future <span className="text-gradient-gold">Product Concepts</span>
                 </h2>
                 <p className="mt-3 max-w-2xl text-sm text-white/60">
-                  {t("concept")} — a preview of physical products engineered across our sectors, from rPET water
-                  bottles to utility vehicles and structural anchors.
+                  Explore our portfolio of proposed products. Specifications shown are design targets. Availability, readiness and certification remain subject to validation.
                 </p>
               </div>
               <div className="flex w-fit items-center gap-3 rounded-2xl border border-white/10 bg-forest-950/50 px-4 py-3">
@@ -61,7 +60,7 @@ export default function FutureProductsAndLeadership() {
               <Reveal key={p.id} delay={i * 0.05}>
                 <article className="group relative overflow-hidden rounded-2xl border border-white/10 bg-forest-950/60 transition hover:border-bronze-600/50">
                   <div className="relative h-44 overflow-hidden">
-                    <img src={p.image} alt={p.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                    <img src={p.image} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-transparent" />
                     <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full border border-bronze-500/40 bg-forest-950/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-bronze-300 backdrop-blur">
                       <Sparkle className="h-3 w-3" weight="fill" /> {p.label}
@@ -70,6 +69,8 @@ export default function FutureProductsAndLeadership() {
                   <div className="p-5">
                     <div className="text-[11px] font-semibold uppercase tracking-wider text-bronze-400/80">{p.sector}</div>
                     <h3 className="mt-1 font-display text-lg font-bold text-white">{p.title}</h3>
+                    <p className="mt-2 text-xs text-white/65">Concept illustration and proposed design targets.</p>
+                    <p className="mt-4 text-xs text-white/60">Proposed specifications</p>
                     <ul className="mt-3 space-y-1.5">
                       {p.specs.map((s) => (
                         <li key={s} className="flex items-center gap-2 text-[13px] text-white/65">
@@ -144,29 +145,6 @@ export default function FutureProductsAndLeadership() {
             <figcaption className="mt-3 text-sm text-bronze-300">The Kosivira Team</figcaption>
           </figure>
 
-          {/* Board */}
-          <h4 className="mt-14 font-display text-xl font-bold text-white">{t("board")}</h4>
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {BOARD.map((b, i) => (
-              <Reveal key={b.id} delay={i * 0.04}>
-                <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-forest-900/50 p-5 transition hover:border-bronze-600/40">
-                  <div className="relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-bronze-400/30 to-forest-700 font-display text-lg font-bold text-bronze-300">
-                    {b.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
-                    {b.preview && (
-                      <span className="absolute -bottom-0.5 -right-0.5 rounded-full bg-forest-950 px-1.5 py-0.5 text-[8px] font-bold uppercase text-bronze-300 ring-1 ring-bronze-600/40">
-                        New
-                      </span>
-                    )}
-                  </div>
-                  <div>
-                    <div className="font-display text-[15px] font-bold text-white">{b.name}</div>
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-bronze-400/80">{b.role}</div>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-white/55">{b.bio}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -178,8 +156,7 @@ export default function FutureProductsAndLeadership() {
               The <span className="text-gradient-gold">Golden Horizon</span> Journey
             </h2>
             <p className="mt-3 max-w-2xl text-sm text-white/60">
-              A verified history of execution, and the future horizon we are building toward — transparently
-              separated into what has happened and what is planned.
+              Milestones and future priorities for the enterprise.
             </p>
           </Reveal>
 

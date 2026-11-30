@@ -1,7 +1,9 @@
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
+import { sendEnquiry } from "@/lib/enquiry";
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowRight, CheckCircle, EnvelopeSimple, HandHeart, Handshake,
+  ArrowRight, EnvelopeSimple, HandHeart, Handshake,
   MapPin, Megaphone, Phone, WhatsappLogo, X,
 } from "@phosphor-icons/react";
 import {
@@ -93,15 +95,7 @@ function PartnershipForm({ prefill }: { prefill: string }) {
 
     setStatus("sending");
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(Object.fromEntries(fields)),
-        redirect: "error",
-        signal: AbortSignal.timeout(20000),
-      });
-      const result = await response.json();
-      if (!response.ok || (result?.success !== true && result?.success !== "true")) {
+      if (!(await sendEnquiry(fields))) {
         setStatus("error");
         return;
       }
@@ -138,7 +132,7 @@ function PartnershipForm({ prefill }: { prefill: string }) {
               {WHATSAPP_LINK && (
                 <ContactCard label="WhatsApp" value="Chat on WhatsApp" href={WHATSAPP_LINK} icon={<WhatsappLogo weight="fill" />} external />
               )}
-              <ContactCard label="Headquarters" value={HEADQUARTERS} icon={<MapPin weight="fill" />} />
+              <ContactCard label="Founded in" value={HEADQUARTERS} icon={<MapPin weight="fill" />} />
               <div className="flex flex-wrap gap-2 pt-2" aria-label="Social media">
                 {SOCIALS.map((social) => (
                   <a key={social.name} href={social.url} target="_blank" rel="noreferrer"
@@ -222,24 +216,21 @@ function SocialImpact() {
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/65">{impact.detail}</p>
             <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
-              {impact.metrics.concat([{ label: "Reunified / Year", value: "240" }]).map((m) => (
-                <div key={m.label} className="rounded-2xl border border-bronze-600/20 bg-forest-950/50 p-4">
-                  <div className="font-display text-2xl font-extrabold text-bronze-300">{m.value}</div>
-                  <div className="mt-1 text-[11px] uppercase tracking-wider text-white/50">{m.label}</div>
-                </div>
+              {["Education and scholarships", "Healthcare support", "Child safeguarding", "Family welfare", "Community development", "Talent development"].map((objective) => (
+                <div key={objective} className="rounded-2xl border border-bronze-600/20 bg-forest-950/50 p-4 text-sm text-bronze-300">{objective}</div>
               ))}
             </div>
             <button onClick={() => scrollTo("partner")} className="mt-6 inline-flex items-center gap-2 rounded-full border border-bronze-500/40 px-5 py-3 text-sm font-bold text-bronze-300 transition hover:bg-bronze-500/10">
-              Sponsor a Child / Fund the Foundation <ArrowRight className="h-4 w-4" weight="bold" />
+              Explore Future Social Impact Partnerships <ArrowRight className="h-4 w-4" weight="bold" />
             </button>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="relative h-full min-h-64 overflow-hidden rounded-3xl border border-white/10">
-              <img src={impact.image} alt="Kosivira Children's Foundation" className="h-full w-full object-cover" />
+              <HandHeart weight="duotone" aria-hidden="true" className="absolute inset-0 m-auto h-40 w-40 text-bronze-400/30" />
               <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 to-transparent" />
               <div className="absolute bottom-5 left-5 rounded-2xl bg-forest-950/70 p-4 backdrop-blur">
                 <div className="font-display text-lg font-bold text-white">Education · Health · Safeguarding</div>
-                <div className="text-[13px] text-white/70">Welfare homes, schooling and family reunification.</div>
+                <div className="text-[13px] text-white/70">Future objectives for children and families.</div>
               </div>
             </div>
           </Reveal>
@@ -250,20 +241,21 @@ function SocialImpact() {
 }
 
 function ArticleModal({ article, onClose }: { article: NewsArticle; onClose: () => void }) {
+  const dialog = useDialogFocus(onClose);
   return (
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-[60] flex items-end justify-center bg-forest-950/80 backdrop-blur-sm sm:items-center sm:p-6"
       onClick={onClose}
     >
-      <motion.div
+      <motion.div {...dialog} aria-labelledby="news-dialog-title"
         initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
         onClick={(e) => e.stopPropagation()}
         className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-t-3xl border border-bronze-600/25 bg-forest-900 shadow-2xl sm:rounded-3xl"
       >
-        <div className="relative h-48 overflow-hidden">
-          <img src={article.image} alt={article.title} className="h-full w-full object-cover" />
+        <div className={article.image ? "relative h-48 overflow-hidden" : "relative h-14"}>
+          {article.image && <img src={article.image} alt="" className="h-full w-full object-cover" />}
           <div className="absolute inset-0 bg-gradient-to-t from-forest-900 to-transparent" />
           <button onClick={onClose} className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-forest-950/70 text-white" aria-label="Close">
             <X className="h-5 w-5" />
@@ -271,9 +263,9 @@ function ArticleModal({ article, onClose }: { article: NewsArticle; onClose: () 
         </div>
         <div className="p-6">
           <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-wider text-bronze-400">
-            <span>{article.category}</span><span className="text-white/30">·</span><span>{article.date}</span>
+            <span>{article.category}</span>
           </div>
-          <h3 className="mt-2 font-display text-2xl font-bold text-white">{article.title}</h3>
+          <h3 id="news-dialog-title" className="mt-2 font-display text-2xl font-bold text-white">{article.title}</h3>
           <p className="mt-4 text-sm leading-relaxed text-white/75">{article.body}</p>
         </div>
       </motion.div>
@@ -304,7 +296,7 @@ function NewsHub() {
 
         <div className="mt-7 flex flex-wrap gap-2">
           {cats.map((c) => (
-            <button key={c} onClick={() => setFilter(c)}
+            <button key={c} aria-pressed={filter === c} onClick={() => setFilter(c)}
               className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
                 filter === c ? "border-bronze-500 bg-bronze-500/15 text-bronze-300" : "border-white/10 bg-forest-900/60 text-white/55 hover:text-white"
               }`}>
@@ -316,34 +308,23 @@ function NewsHub() {
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((n, i) => (
             <Reveal key={n.id} delay={i * 0.04}>
-              <article onClick={() => setOpen(n)} className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/10 bg-forest-900/50 transition hover:border-bronze-600/50 hover:shadow-xl hover:shadow-black/40">
+              <article className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/10 bg-forest-900/50 transition hover:border-bronze-600/50 hover:shadow-xl hover:shadow-black/40">
                 <div className="relative h-44 overflow-hidden">
-                  <img src={n.image} alt={n.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                  {n.image ? <img src={n.image} alt="" loading="lazy" className="h-full w-full object-cover" /> : <span aria-hidden="true" className="grid h-full place-items-center font-display text-3xl font-bold text-bronze-400/30">KOSIVIRA</span>}
                   <span className="absolute left-3 top-3 rounded-full bg-forest-950/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-bronze-300 backdrop-blur">{n.category}</span>
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <div className="flex items-center gap-2 text-[11px] text-white/40">
-                    <CheckCircle className="h-3.5 w-3.5 text-emerald-400" weight="fill" /> {n.date}
-                  </div>
                   <h3 className="mt-2 font-display text-[15px] font-bold leading-snug text-white group-hover:text-bronze-300">{n.title}</h3>
                   <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-white/55">{n.excerpt}</p>
-                  <span className="mt-auto inline-flex items-center gap-1 pt-3 text-xs font-semibold text-bronze-400 transition group-hover:gap-2">
+                  <button type="button" onClick={() => setOpen(n)} aria-label={"Read article · " + n.title} className="mt-auto inline-flex items-center gap-1 pt-3 text-xs font-semibold text-bronze-400 after:absolute after:inset-0 transition group-hover:gap-2">
                     Read article <ArrowRight className="h-3.5 w-3.5" weight="bold" />
-                  </span>
+                  </button>
                 </div>
               </article>
             </Reveal>
           ))}
         </div>
 
-        {/* Ad placeholder slots */}
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {["Investor Briefing", "Sector Spotlight", "Foundation Appeal"].map((label) => (
-            <div key={label} className="flex h-28 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-forest-900/30 text-[11px] font-semibold uppercase tracking-wider text-white/30">
-              Sponsored · {label}
-            </div>
-          ))}
-        </div>
       </div>
 
       <AnimatePresence>
@@ -358,6 +339,24 @@ export default function PartnershipAndNews({ prefill }: { prefill: string }) {
     <>
       <PartnershipForm prefill={prefill} />
       <SocialImpact />
+      <section id="sustainability" className="border-t border-white/5 bg-forest-900/40 py-16">
+        <div className="mx-auto max-w-7xl px-5">
+          <h2 className="font-display text-3xl font-bold">Sustainability & Responsible Enterprise</h2>
+          <p className="mt-4 max-w-3xl leading-relaxed text-white/70">Our commitments for future development include environmental protection, energy efficiency and renewable energy, water conservation, responsible manufacturing and packaging, responsible waste management and circular design. Accessibility, inclusive innovation, community development and ethical business practices guide how we assess new opportunities.</p>
+        </div>
+      </section>
+      <section id="governance" className="border-t border-white/5 bg-forest-950 py-12">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-2">
+          <div>
+            <h2 className="font-display text-2xl font-bold">Corporate Governance</h2>
+            <p className="mt-3 text-sm leading-relaxed text-white/70">Kosivira Golden Horizon Limited is a registered Nigerian company led by its founder and Executive Director, Favour Ezeonyebuchi. Transparency, accountable leadership and ethical business practices guide its approach to future growth.</p>
+          </div>
+          <div id="confidentiality" className="scroll-mt-24">
+            <h2 className="font-display text-2xl font-bold">Confidentiality</h2>
+            <p className="mt-3 text-sm leading-relaxed text-white/70">Please use public enquiry forms for an initial description only. For confidential research, proprietary specifications or sensitive documents, contact KOSIVIRA first to agree how to share them.</p>
+          </div>
+        </div>
+      </section>
       <NewsHub />
     </>
   );
